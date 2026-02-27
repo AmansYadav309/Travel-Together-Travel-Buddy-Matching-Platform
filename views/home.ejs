@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel Together — Find friends, find adventures</title>
+    <meta name="color-scheme" content="light only">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="antialiased text-slate-800 bg-white selection:bg-indigo-200/50 selection:text-slate-900" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'">
+    <div class="pointer-events-none fixed inset-0 z-0">
+        <div class="absolute -top-24 -left-20 h-80 w-80 rounded-full blur-3xl opacity-30" style="background: radial-gradient(600px 160px at 30% 30%, rgba(99,102,241,0.35), transparent 60%), radial-gradient(300px 200px at 70% 60%, rgba(56,189,248,0.25), transparent 65%)"></div>
+        <div class="absolute -bottom-24 -right-20 h-80 w-80 rounded-full blur-3xl opacity-20" style="background: radial-gradient(500px 200px at 70% 70%, rgba(168,85,247,0.35), transparent 60%), radial-gradient(300px 200px at 30% 40%, rgba(59,130,246,0.25), transparent 65%)"></div>
+    </div>
+
+
+
+    <section class="relative z-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center py-10 sm:py-14">
+                <div>
+                    <div class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/60 px-3 py-1 text-xs text-indigo-700 shadow-sm">
+                        <i data-lucide="compass" class="h-4 w-4 text-indigo-600" stroke-width="1.5"></i>
+                        New trips added daily
+                    </div>
+                    <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900">
+                        Travel Together
+                    </h1>
+                    <p class="mt-3 text-lg sm:text-xl text-slate-600">
+                        "Find friends, find adventures, because moments dont come twice"
+                    </p>
+                    <p class="mt-4 text-slate-600">
+                        Meet like‑minded explorers, split costs, and make memories — safely and effortlessly.
+                    </p>
+                    <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                        <a href="/buddy-finder" id="homeBuddyFinderBtn" class="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 text-white text-sm font-medium shadow-sm hover:from-indigo-500 hover:to-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-all">
+                            <i data-lucide="users" class="mr-2 h-4 w-4 text-white" stroke-width="1.5"></i>
+                            Find buddies
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-900 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all">
+                            <i data-lucide="play-circle" class="mr-2 h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                            How it works
+                        </a>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-3 gap-4">
+                        <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+                            <div class="text-2xl font-semibold tracking-tight text-slate-900">120k+</div>
+                            <div class="text-xs text-slate-500">Travelers</div>
+                        </div>
+                        <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+                            <div class="text-2xl font-semibold tracking-tight text-slate-900">5k+</div>
+                            <div class="text-xs text-slate-500">Active trips</div>
+                        </div>
+                        <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+                            <div class="text-2xl font-semibold tracking-tight text-slate-900">4.9</div>
+                            <div class="flex items-center gap-1 text-xs text-slate-500">
+                                <i data-lucide="star" class="h-3.5 w-3.5 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-3.5 w-3.5 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-3.5 w-3.5 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-3.5 w-3.5 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-3.5 w-3.5 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                Avg rating
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -inset-6 -z-10 rounded-3xl opacity-60 blur-2xl" style="background: radial-gradient(500px 160px at 70% 40%, rgba(99,102,241,0.35), transparent 60%), radial-gradient(320px 220px at 30% 70%, rgba(168,85,247,0.25), transparent 65%)"></div>
+                    <div class="relative rounded-3xl border border-slate-200 bg-white p-2 shadow-xl">
+                        <div class="overflow-hidden rounded-2xl ring-1 ring-slate-200">
+                            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Friends exploring a mountain viewpoint at sunset" class="h-[280px] w-full object-cover sm:h-[360px] lg:h-[460px] transition-transform duration-500 hover:scale-[1.02]">
+                        </div>
+                        <div class="absolute -bottom-5 right-6 hidden sm:flex items-center gap-3 rounded-xl border border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-sm">
+                            <div class="flex -space-x-2">
+                                <img class="h-8 w-8 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop" alt="Profile 1">
+                                <img class="h-8 w-8 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="Profile 2">
+                                <img class="h-8 w-8 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=300&auto=format&fit=crop" alt="Profile 3">
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-medium text-slate-900 tracking-tight">3 buddies nearby</div>
+                                <div class="text-xs text-slate-500">Tokyo • Bali • Swiss Alps</div>
+                            </div>
+                            <i data-lucide="map-pin" class="h-4 w-4 text-indigo-600" stroke-width="1.5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="h-px w-full bg-slate-200"></div>
+    </div>
+
+    <section class="relative z-10 py-10 sm:py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-5 flex items-end justify-between">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">Suggested buddies</h2>
+                    <p class="mt-1 text-sm text-slate-600">People you might want to travel with based on interests and dates.</p>
+                </div>
+                <a href="#" class="hidden sm:inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-colors">
+                    View all
+                    <i data-lucide="arrow-right" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                </a>
+            </div>
+
+            <div class="relative">
+                <div class="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white to-transparent pointer-events-none"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent pointer-events-none"></div>
+
+                <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 pr-2" style="scrollbar-width: thin">
+                    <% if (typeof suggestedUsers !== 'undefined' && suggestedUsers && suggestedUsers.length) { %>
+                      <% suggestedUsers.forEach(function(u){ %>
+                        <a href="/auth/profile/<%= u._id %>" class="snap-start min-w-[270px] max-w-[270px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3">
+                                <img class="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200" src="<%= u.profilePic || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop' %>" alt="<%= u.username %> profile">
+                                <div>
+                                    <div class="text-slate-900 font-medium tracking-tight"><%= u.username %></div>
+                                    <div class="text-xs text-slate-500"><%= u.location || '—' %> <%= u.age ? '• ' + u.age : '' %></div>
+                                </div>
+                            </div>
+                            <p class="mt-3 text-sm text-slate-600 line-clamp-3"><%= (u.travelStyle || (u.travelPreferences && u.travelPreferences.travelType) || 'Traveler') %></p>
+                            <div class="mt-3 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <% if (u.travelPreferences && u.travelPreferences.preferredDestinations && u.travelPreferences.preferredDestinations.length) { %>
+                                      <span class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] text-indigo-700 border border-indigo-100"><%= u.travelPreferences.preferredDestinations[0] %></span>
+                                    <% } %>
+                                    <% if (u.travelPreferences && u.travelPreferences.travelType) { %>
+                                      <span class="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-[10px] text-violet-700 border border-violet-100"><%= u.travelPreferences.travelType %></span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex gap-2">
+                                <span class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white">
+                                    View profile
+                                </span>
+                            </div>
+                        </a>
+                      <% }) %>
+                    <% } %>
+                    <article class="snap-start min-w-[270px] max-w-[270px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-3">
+                            <img class="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="Ava profile">
+                            <div>
+                                <div class="text-slate-900 font-medium tracking-tight">Ava Patel</div>
+                                <div class="text-xs text-slate-500">SF, USA • 27</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-600 line-clamp-3">Outdoor photographer, foodie, and sunrise chaser. Planning Japan in Nov — let’s split a JR Pass.</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 stroke-yellow-400 text-yellow-400" stroke-width="1.5"></i>
+                                <span class="ml-1 text-xs text-slate-600">4.8</span>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <span class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] text-indigo-700 border border-indigo-100">Japan</span>
+                                <span class="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-[10px] text-violet-700 border border-violet-100">Food</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors">
+                                <i data-lucide="user-plus" class="h-4 w-4 text-white" stroke-width="1.5"></i>
+                                Invite
+                            </button>
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 hover:bg-slate-50 transition-colors">
+                                <i data-lucide="message-circle" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                                Message
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="snap-start min-w-[270px] max-w-[270px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-3">
+                            <img class="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop" alt="Leo profile">
+                            <div>
+                                <div class="text-slate-900 font-medium tracking-tight">Leo Wang</div>
+                                <div class="text-xs text-slate-500">Taipei • 31</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-600 line-clamp-3">Ultra‑light backpacker. Southeast Asia loop in Dec, flexible dates, budget friendly.</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <span class="ml-1 text-xs text-slate-600">5.0</span>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <span class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] text-indigo-700 border border-indigo-100">SEA</span>
+                                <span class="inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-[10px] text-sky-700 border border-sky-100">Backpacking</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors">
+                                <i data-lucide="user-plus" class="h-4 w-4 text-white" stroke-width="1.5"></i>
+                                Invite
+                            </button>
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 hover:bg-slate-50 transition-colors">
+                                <i data-lucide="message-circle" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                                Message
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="snap-start min-w-[270px] max-w-[270px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-3">
+                            <img class="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=300&auto=format&fit=crop" alt="Maya profile">
+                            <div>
+                                <div class="text-slate-900 font-medium tracking-tight">Maya Hassan</div>
+                                <div class="text-xs text-slate-500">Berlin • 24</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-600 line-clamp-3">Art museums, street markets, and long train rides. Paris/Amsterdam in Oct.</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 stroke-yellow-400 text-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 stroke-yellow-400 text-yellow-400" stroke-width="1.5"></i>
+                                <span class="ml-1 text-xs text-slate-600">3.6</span>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <span class="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-[10px] text-violet-700 border border-violet-100">Art</span>
+                                <span class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] text-indigo-700 border border-indigo-100">EU</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors">
+                                <i data-lucide="user-plus" class="h-4 w-4 text-white" stroke-width="1.5"></i>
+                                Invite
+                            </button>
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 hover:bg-slate-50 transition-colors">
+                                <i data-lucide="message-circle" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                                Message
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="snap-start min-w-[270px] max-w-[270px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-3">
+                            <img class="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200" src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=300&auto=format&fit=crop" alt="Noah profile">
+                            <div>
+                                <div class="text-slate-900 font-medium tracking-tight">Noah Kim</div>
+                                <div class="text-xs text-slate-500">Seoul • 29</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-600 line-clamp-3">Climber and night sky nerd. Patagonia in Jan — group of 4 forming.</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 stroke-yellow-400 text-yellow-400" stroke-width="1.5"></i>
+                                <span class="ml-1 text-xs text-slate-600">4.7</span>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <span class="inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-[10px] text-sky-700 border border-sky-100">Climb</span>
+                                <span class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] text-indigo-700 border border-indigo-100">Stars</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors">
+                                <i data-lucide="user-plus" class="h-4 w-4 text-white" stroke-width="1.5"></i>
+                                Invite
+                            </button>
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 hover:bg-slate-50 transition-colors">
+                                <i data-lucide="message-circle" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                                Message
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="snap-start min-w-[270px] max-w-[270px] rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-3">
+                            <img class="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200" src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=300&auto=format&fit=crop" alt="Sofia profile">
+                            <div>
+                                <div class="text-slate-900 font-medium tracking-tight">Sofia Rossi</div>
+                                <div class="text-xs text-slate-500">Milan • 26</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-600 line-clamp-3">Wine roads and coastal hikes. Portugal in spring — slow travel vibes.</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 stroke-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 stroke-yellow-400 text-yellow-400" stroke-width="1.5"></i>
+                                <i data-lucide="star" class="h-4 w-4 stroke-yellow-400 text-yellow-400" stroke-width="1.5"></i>
+                                <span class="ml-1 text-xs text-slate-600">3.9</span>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <span class="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-[10px] text-violet-700 border border-violet-100">Wine</span>
+                                <span class="inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-[10px] text-sky-700 border border-sky-100">Coast</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors">
+                                <i data-lucide="user-plus" class="h-4 w-4 text-white" stroke-width="1.5"></i>
+                                Invite
+                            </button>
+                            <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 hover:bg-slate-50 transition-colors">
+                                <i data-lucide="message-circle" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                                Message
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="h-px w-full bg-slate-200"></div>
+    </div>
+
+    <section class="relative z-10 py-10 sm:py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-5 flex items-end justify-between">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">Trending destinations</h2>
+                    <p class="mt-1 text-sm text-slate-600">Most visited by travelers this week. Join a trip or start one.</p>
+                </div>
+                <a href="#" class="hidden sm:inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-colors">
+                    Explore all
+                    <i data-lucide="arrow-right" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                </a>
+            </div>
+
+            <div class="relative">
+                <div class="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white to-transparent pointer-events-none"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent pointer-events-none"></div>
+
+                <div class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 pr-2" style="scrollbar-width: thin">
+                    <a href="#" class="group snap-start relative min-w-[320px] sm:min-w-[380px] lg:min-w-[420px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all">
+                        <div class="relative aspect-[16/9]">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600&auto=format&fit=crop" alt="Tokyo city lights" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/5 to-transparent"></div>
+                            <div class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] text-slate-800 border border-white shadow-sm backdrop-blur">
+                                <i data-lucide="trending-up" class="h-3.5 w-3.5 text-indigo-600" stroke-width="1.5"></i>
+                                +18% this week
+                            </div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                                <div>
+                                    <div class="text-white text-lg font-medium tracking-tight">Tokyo, Japan 🇯🇵</div>
+                                    <div class="text-white/80 text-xs">142 active trips</div>
+                                </div>
+                                <div class="inline-flex items-center gap-1 rounded-md bg-white/90 px-2.5 py-1.5 text-xs text-slate-900 border border-white backdrop-blur">
+                                    <i data-lucide="map-pin" class="h-3.5 w-3.5 text-indigo-600" stroke-width="1.5"></i>
+                                    Explore
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="group snap-start relative min-w-[320px] sm:min-w-[380px] lg:min-w-[420px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all">
+                        <div class="relative aspect-[16/9]">
+                            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=1600&auto=format&fit=crop" alt="Bali beach cliffs" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/5 to-transparent"></div>
+                            <div class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] text-slate-800 border border-white shadow-sm backdrop-blur">
+                                <i data-lucide="sun" class="h-3.5 w-3.5 text-violet-600" stroke-width="1.5"></i>
+                                Best season now
+                            </div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                                <div>
+                                    <div class="text-white text-lg font-medium tracking-tight">Bali, Indonesia 🇮🇩</div>
+                                    <div class="text-white/80 text-xs">98 active trips</div>
+                                </div>
+                                <div class="inline-flex items-center gap-1 rounded-md bg-white/90 px-2.5 py-1.5 text-xs text-slate-900 border border-white backdrop-blur">
+                                    <i data-lucide="map-pin" class="h-3.5 w-3.5 text-indigo-600" stroke-width="1.5"></i>
+                                    Explore
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="group snap-start relative min-w-[320px] sm:min-w-[380px] lg:min-w-[420px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all">
+                        <div class="relative aspect-[16/9]">
+                            <img src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1600&auto=format&fit=crop" alt="Icelandic landscape" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/5 to-transparent"></div>
+                            <div class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] text-slate-800 border border-white shadow-sm backdrop-blur">
+                                <i data-lucide="snowflake" class="h-3.5 w-3.5 text-sky-600" stroke-width="1.5"></i>
+                                Winter ready
+                            </div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                                <div>
+                                    <div class="text-white text-lg font-medium tracking-tight">Iceland 🇮🇸</div>
+                                    <div class="text-white/80 text-xs">45 active trips</div>
+                                </div>
+                                <div class="inline-flex items-center gap-1 rounded-md bg-white/90 px-2.5 py-1.5 text-xs text-slate-900 border border-white backdrop-blur">
+                                    <i data-lucide="map-pin" class="h-3.5 w-3.5 text-indigo-600" stroke-width="1.5"></i>
+                                    Explore
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="group snap-start relative min-w-[320px] sm:min-w-[380px] lg:min-w-[420px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all">
+                        <div class="relative aspect-[16/9]">
+                            <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1600&auto=format&fit=crop" alt="Paris Eiffel Tower at dusk" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/5 to-transparent"></div>
+                            <div class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] text-slate-800 border border-white shadow-sm backdrop-blur">
+                                <i data-lucide="camera" class="h-3.5 w-3.5 text-pink-600" stroke-width="1.5"></i>
+                                Photo hot‑spot
+                            </div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                                <div>
+                                    <div class="text-white text-lg font-medium tracking-tight">Paris, France 🇫🇷</div>
+                                    <div class="text-white/80 text-xs">123 active trips</div>
+                                </div>
+                                <div class="inline-flex items-center gap-1 rounded-md bg-white/90 px-2.5 py-1.5 text-xs text-slate-900 border border-white backdrop-blur">
+                                    <i data-lucide="map-pin" class="h-3.5 w-3.5 text-indigo-600" stroke-width="1.5"></i>
+                                    Explore
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="h-px w-full bg-slate-200"></div>
+    </div>
+
+    <section class="relative z-10 py-10 sm:py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-5 flex items-end justify-between">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">Glimpse from the feed</h2>
+                    <p class="mt-1 text-sm text-slate-600">Highlights from travelers around the world.</p>
+                </div>
+                <a href="#" class="hidden sm:inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-colors">
+                    Open feed
+                    <i data-lucide="arrow-right" class="h-4 w-4 text-slate-800" stroke-width="1.5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="#" class="group relative h-56 sm:h-64 rounded-[28px] overflow-hidden shadow-sm ring-1 ring-slate-200">
+                    <img src="https://images.unsplash.com/photo-1543349689-9a4d426bee8e?q=80&w=1600&auto=format&fit=crop" alt="Eiffel Tower at dusk" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/0 to-transparent"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <div class="text-white text-base sm:text-lg font-medium tracking-tight">Festival is on</div>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative h-56 sm:h-64 rounded-[28px] overflow-hidden shadow-sm ring-1 ring-slate-200">
+                    <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=1600&auto=format&fit=crop" alt="Santorini blue and white houses" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/0 to-transparent"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <div class="text-white text-base sm:text-lg font-medium tracking-tight">Goa Carnival</div>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative h-56 sm:h-64 rounded-[28px] overflow-hidden shadow-sm ring-1 ring-slate-200">
+                    <img src="https://images.unsplash.com/photo-1509644851169-2acc08aa25b8?q=80&w=1600&auto=format&fit=crop" alt="Hiker in high mountain range" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/0 to-transparent"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <div class="text-white text-base sm:text-lg font-medium tracking-tight">Chikhaldara</div>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative h-64 sm:h-72 lg:h-80 rounded-[28px] overflow-hidden shadow-sm ring-1 ring-slate-200 sm:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1473073899705-e7b1055a7419?q=80&w=2000&auto=format&fit=crop" alt="Desert road through red canyons" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/0 to-transparent"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <div class="text-white text-base sm:text-lg font-medium tracking-tight">Five Star Hotels</div>
+                    </div>
+                </a>
+
+                <a href="#" class="group relative h-64 sm:h-72 lg:h-80 rounded-[28px] overflow-hidden shadow-sm ring-1 ring-slate-200">
+                    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1600&auto=format&fit=crop" alt="Soft mountain layers at sunrise" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/0 to-transparent"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <div class="text-white text-base sm:text-lg font-medium tracking-tight">Victoria Opera Expo</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <script>
+        lucide.createIcons();
+        
+        // Add message button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle all message buttons
+            const messageButtons = document.querySelectorAll('button:has(i[data-lucide="message-circle"])');
+            messageButtons.forEach((btn, index) => {
+                // Add demo user data based on the card
+                const demoUsers = [
+                    { id: 'demo1', name: 'Ava Patel', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop' },
+                    { id: 'demo2', name: 'Leo Wang', avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop' },
+                    { id: 'demo3', name: 'Maya Hassan', avatar: 'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=300&auto=format&fit=crop' },
+                    { id: 'demo4', name: 'Sofia Rossi', avatar: 'https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=300&auto=format&fit=crop' }
+                ];
+                
+                const userData = demoUsers[index] || demoUsers[0];
+                
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = `
+                        <div class="animate-spin rounded-full h-4 w-4 border-2 border-slate-900 border-t-transparent"></div>
+                        Starting...
+                    `;
+                    this.disabled = true;
+                    
+                    // Store user info for chat page
+                    sessionStorage.setItem('chatTarget', JSON.stringify({
+                        id: userData.id,
+                        name: userData.name,
+                        avatar: userData.avatar,
+                        conversationId: null // Will be created on chat page
+                    }));
+                    
+                    // Redirect to chat page after short delay
+                    setTimeout(() => {
+                        window.location.href = '/chats';
+                    }, 800);
+                });
+            });
+        });
+
+        // Add loading animation to home page buddy finder button
+        document.addEventListener('DOMContentLoaded', function() {
+            const homeBuddyBtn = document.getElementById('homeBuddyFinderBtn');
+            
+            if (homeBuddyBtn) {
+                homeBuddyBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Create and show loading modal (reuse the same one from navbar)
+                    let loadingModal = document.getElementById('buddyFinderLoader');
+                    
+                    // If modal doesn't exist, create it
+                    if (!loadingModal) {
+                        loadingModal = document.createElement('div');
+                        loadingModal.id = 'buddyFinderLoader';
+                        loadingModal.className = 'loading-modal';
+                        loadingModal.style.display = 'none';
+                        loadingModal.innerHTML = `
+                            <div class="loading-overlay">
+                                <div class="loading-content">
+                                    <div class="loading-animation">
+                                        <div class="loading-spinner"></div>
+                                        <div class="loading-dots">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                    <h3 class="loading-title">Finding Your Perfect Travel Buddies</h3>
+                                    <div class="loading-steps">
+                                        <div class="loading-step active" id="step1">
+                                            <div class="step-icon">🔍</div>
+                                            <span>Analyzing your travel preferences...</span>
+                                        </div>
+                                        <div class="loading-step" id="step2">
+                                            <div class="step-icon">🧮</div>
+                                            <span>Calculating compatibility scores...</span>
+                                        </div>
+                                        <div class="loading-step" id="step3">
+                                            <div class="step-icon">🎯</div>
+                                            <span>Ranking your best matches...</span>
+                                        </div>
+                                        <div class="loading-step" id="step4">
+                                            <div class="step-icon">✨</div>
+                                            <span>Preparing your buddy recommendations...</span>
+                                        </div>
+                                    </div>
+                                    <div class="loading-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progressFill"></div>
+                                        </div>
+                                        <span class="progress-text" id="progressText">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        // Add styles if not already present
+                        if (!document.querySelector('.loading-modal-styles')) {
+                            const styles = document.createElement('style');
+                            styles.className = 'loading-modal-styles';
+                            styles.textContent = `
+                                .loading-modal {
+                                    position: fixed;
+                                    top: 0;
+                                    left: 0;
+                                    width: 100%;
+                                    height: 100%;
+                                    background: rgba(0, 0, 0, 0.8);
+                                    backdrop-filter: blur(8px);
+                                    z-index: 9999;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+                                .loading-content {
+                                    background: white;
+                                    border-radius: 20px;
+                                    padding: 40px;
+                                    max-width: 500px;
+                                    width: 90%;
+                                    text-align: center;
+                                    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+                                }
+                                .loading-spinner {
+                                    width: 60px;
+                                    height: 60px;
+                                    border: 4px solid #e5e7eb;
+                                    border-top: 4px solid #6366f1;
+                                    border-radius: 50%;
+                                    animation: spin 1s linear infinite;
+                                    margin: 0 auto 20px;
+                                }
+                                .loading-dots {
+                                    display: flex;
+                                    justify-content: center;
+                                    gap: 8px;
+                                    margin-bottom: 30px;
+                                }
+                                .loading-dots span {
+                                    width: 8px;
+                                    height: 8px;
+                                    border-radius: 50%;
+                                    background: #6366f1;
+                                    animation: pulse 1.5s ease-in-out infinite;
+                                }
+                                .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+                                .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+                                .loading-title {
+                                    font-size: 24px;
+                                    font-weight: 600;
+                                    color: #1f2937;
+                                    margin-bottom: 30px;
+                                }
+                                .loading-steps {
+                                    text-align: left;
+                                    margin-bottom: 30px;
+                                }
+                                .loading-step {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 15px;
+                                    padding: 12px 0;
+                                    opacity: 0.4;
+                                    transition: all 0.3s ease;
+                                }
+                                .loading-step.active {
+                                    opacity: 1;
+                                    transform: translateX(5px);
+                                }
+                                .loading-step.completed {
+                                    opacity: 0.7;
+                                    color: #059669;
+                                }
+                                .step-icon {
+                                    font-size: 20px;
+                                    width: 30px;
+                                    text-align: center;
+                                }
+                                .progress-bar {
+                                    width: 100%;
+                                    height: 8px;
+                                    background: #e5e7eb;
+                                    border-radius: 4px;
+                                    overflow: hidden;
+                                    margin-bottom: 10px;
+                                }
+                                .progress-fill {
+                                    height: 100%;
+                                    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+                                    border-radius: 4px;
+                                    width: 0%;
+                                    transition: width 0.3s ease;
+                                }
+                                .progress-text {
+                                    font-size: 14px;
+                                    font-weight: 500;
+                                    color: #6b7280;
+                                }
+                                @keyframes spin {
+                                    0% { transform: rotate(0deg); }
+                                    100% { transform: rotate(360deg); }
+                                }
+                                @keyframes pulse {
+                                    0%, 80%, 100% {
+                                        transform: scale(0.8);
+                                        opacity: 0.5;
+                                    }
+                                    40% {
+                                        transform: scale(1);
+                                        opacity: 1;
+                                    }
+                                }
+                            `;
+                            document.head.appendChild(styles);
+                        }
+                        
+                        document.body.appendChild(loadingModal);
+                    }
+                    
+                    // Show modal and start animation
+                    loadingModal.style.display = 'flex';
+                    
+                    const progressFill = document.getElementById('progressFill');
+                    const progressText = document.getElementById('progressText');
+                    
+                    // Animation sequence
+                    let progress = 0;
+                    const steps = [
+                        { id: 'step1', duration: 1000 },
+                        { id: 'step2', duration: 1200 },
+                        { id: 'step3', duration: 1000 },
+                        { id: 'step4', duration: 800 }
+                    ];
+                    
+                    function animateStep(stepIndex) {
+                        if (stepIndex >= steps.length) {
+                            setTimeout(() => {
+                                window.location.href = '/buddy-finder';
+                            }, 500);
+                            return;
+                        }
+                        
+                        const step = steps[stepIndex];
+                        const stepElement = document.getElementById(step.id);
+                        
+                        if (stepIndex > 0) {
+                            const prevStep = document.getElementById(steps[stepIndex - 1].id);
+                            prevStep.classList.remove('active');
+                            prevStep.classList.add('completed');
+                        }
+                        
+                        stepElement.classList.add('active');
+                        
+                        const targetProgress = ((stepIndex + 1) / steps.length) * 100;
+                        const progressInterval = setInterval(() => {
+                            progress += 2;
+                            if (progress >= targetProgress) {
+                                progress = targetProgress;
+                                clearInterval(progressInterval);
+                                setTimeout(() => {
+                                    animateStep(stepIndex + 1);
+                                }, 300);
+                            }
+                            
+                            progressFill.style.width = progress + '%';
+                            progressText.textContent = Math.round(progress) + '%';
+                        }, 30);
+                    }
+                    
+                    setTimeout(() => {
+                        animateStep(0);
+                    }, 500);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

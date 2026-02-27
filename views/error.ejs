@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Travel Together</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/nav_foot.css">
+    <style>
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            text-align: center;
+            padding: 2rem;
+        }
+        .error-code {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+        .error-message {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        .error-details {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            text-align: left;
+            max-width: 600px;
+            display: none;
+        }
+        .error-details.show {
+            display: block;
+        }
+        .toggle-details {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <% if (show_nav_Footer) { %>
+        <%- include('includes/navBar') %>
+    <% } %>
+
+    <div class="error-container">
+        <div class="error-code"><%= error.status %></div>
+        <div class="error-message"><%= error.message %></div>
+        
+        <div class="error-actions">
+            <a href="/" class="btn btn-primary">Go Home</a>
+            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+        </div>
+
+        <% if (process.env.NODE_ENV === 'development' && error.stack) { %>
+            <button class="toggle-details" onclick="toggleDetails()">Show Error Details</button>
+            <div class="error-details" id="errorDetails">
+                <pre><%= error.stack %></pre>
+            </div>
+        <% } %>
+    </div>
+
+    <% if (show_nav_Footer) { %>
+        <%- include('includes/footer') %>
+    <% } %>
+
+    <script>
+        function toggleDetails() {
+            const details = document.getElementById('errorDetails');
+            details.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

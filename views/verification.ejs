@@ -1,0 +1,254 @@
+<body class="verification-page">
+    <main class="verification-container">
+        <h1>Verification Center</h1>
+        <p class="subtitle">Increase trust and unlock badges by completing verification steps. Your privacy is protected.</p>
+        
+        <% if (success && success.length > 0) { %>
+            <div class="alert alert-success">
+                <%= success %>
+            </div>
+        <% } %>
+        <% if (error && error.length > 0) { %>
+            <div class="alert alert-error">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <div class="verification-wrapper">
+            <!-- LEFT: Status Card (Sticky) -->
+            <aside class="verification-status-sidebar">
+                <div class="card status-card">
+                    <h2>✅ Verification Status</h2>
+                    <ul>
+                        <li>Email <span class="status <%= user.emailVerified ? 'connected' : 'pending' %>"><%= user.emailVerified ? 'Verified ✓' : 'Pending' %></span></li>
+                        <li>Aadhaar <span class="status <%= user.aadhaarVerified ? 'connected' : 'pending' %>"><%= user.aadhaarVerified ? 'Verified' : 'Pending' %></span></li>
+                        <li>LinkedIn <span class="status <%= user.linkedinVerified ? 'connected' : 'not-linked' %>"><%= user.linkedinVerified ? 'Connected' : 'Not linked' %></span></li>
+                        <li>Instagram <span class="status not-linked">Not linked</span></li>
+                        <li>Facebook <span class="status not-linked">Not linked</span></li>
+                        <li>Background Check <span class="status not-submitted">Not submitted</span></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- RIGHT: Main Verification Cards -->
+            <div class="verification-cards-container">
+                <div class="grid">
+                    <div class="card">
+                        <h2>📧 Email Verification</h2>
+                        <% if (user.emailVerified) { %>
+                            <div style="padding: 20px; background: #d4edda; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+                                <p style="color: #155724; font-weight: 600; margin: 0;">Email Verified!</p>
+                                <p style="color: #155724; margin: 5px 0 0 0; font-size: 14px;"><%= user.email %></p>
+                            </div>
+                        <% } else { %>
+                            <p>Verify your email address to increase your trust score and unlock more features.</p>
+                            <div style="padding: 15px; background: #fff3cd; border-radius: 8px; margin: 15px 0;">
+                                <p style="color: #856404; margin: 0; font-size: 14px;">
+                                    ⚠️ A verification email has been sent to: <strong><%= user.email %></strong>
+                                </p>
+                            </div>
+                            <p style="font-size: 14px; color: #666;">Didn't receive the email? Check your spam folder or request a new one.</p>
+                            <form action="/auth/resend-verification" method="POST">
+                                <button type="submit" class="primary-btn full-width-btn">Resend Verification Email</button>
+                            </form>
+                        <% } %>
+                        <p class="info">Email verification helps us ensure account security and reduces spam.</p>
+                    </div>
+
+                    <div class="card">
+                        <h2>🔒 Government ID Verification</h2>
+                        <% if (user.aadhaarVerified) { %>
+                            <div style="padding: 20px; background: #d4edda; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+                                <p style="color: #155724; font-weight: 600; margin: 0;">Identity Verified!</p>
+                                <p style="color: #155724; margin: 5px 0 0 0; font-size: 14px;">Your government ID has been successfully verified</p>
+                            </div>
+                        <% } else { %>
+                            <p>Verify your identity with a government-issued ID (Aadhaar, Passport, Driving License, etc.) to increase your trust score and unlock premium features.</p>
+                            <div style="padding: 15px; background: #e7f3ff; border-radius: 8px; margin: 15px 0;">
+                                <p style="color: #004085; margin: 0 0 10px 0; font-weight: 600;">What you'll need:</p>
+                                <ul style="color: #004085; margin: 0; padding-left: 20px; font-size: 14px;">
+                                    <li>A valid government-issued ID</li>
+                                    <li>Your device camera or phone</li>
+                                    <li>A well-lit area</li>
+                                </ul>
+                            </div>
+                            <button id="start-verification-btn" class="primary-btn full-width-btn">Start Identity Verification</button>
+                            <p class="info">🔒 Your documents are processed securely by Persona. We never store your ID images.</p>
+                        <% } %>
+                    </div>
+
+                    <div class="card">
+                        <h2>🔗 Social Media Verification</h2>
+                        <p>Connect your social profiles to add trust badges to your account.</p>
+                        
+                        <!-- LinkedIn Section -->
+                        <div class="social-input-group">
+                            <% if (user.linkedinVerified) { %>
+                                <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
+                                    <span style="color: #0a66c2; flex: 1;">✓ LinkedIn Connected</span>
+                                    <% if (user.linkedinProfileUrl) { %>
+                                        <a href="<%= user.linkedinProfileUrl %>" target="_blank" class="secondary-btn" style="padding: 8px 12px;">View Profile</a>
+                                    <% } %>
+                                    <form action="/verify/linkedin/disconnect?_method=POST" method="POST" style="margin: 0;">
+                                        <button type="submit" class="secondary-btn" style="padding: 8px 12px; background: #dc3545;">Disconnect</button>
+                                    </form>
+                                </div>
+                            <% } else { %>
+                                <a href="/verify/linkedin" class="primary-btn" style="text-decoration: none; display: block; text-align: center;">Connect LinkedIn Account</a>
+                            <% } %>
+                        </div>
+                        
+                        <!-- Instagram Section (Coming Soon) -->
+                        <div class="social-input-group">
+                            <input type="text" placeholder="https://www.instagram.com/username" disabled>
+                            <button class="primary-btn" disabled>Coming Soon</button>
+                        </div>
+                        
+                        <!-- Facebook Section (Coming Soon) -->
+                        <div class="social-input-group">
+                            <input type="text" placeholder="https://www.facebook.com/username" disabled>
+                            <button class="primary-btn" disabled>Coming Soon</button>
+                        </div>
+                        
+                        <p class="info">We never post without permission.</p>
+                    </div>
+
+                    <div class="card">
+                        <h2>📝 Optional Background Check</h2>
+                        <p>Upload a government ID, recent address proof, and a live photo for identity verification.</p>
+                        <div class="upload-btns">
+                            <button class="secondary-btn">Upload ID</button>
+                            <button class="secondary-btn">Upload Address Proof</button>
+                            <button class="secondary-btn" onclick="startCamera()">Take Live Photo</button>
+                        </div>
+                        <video id="camera" autoplay playsinline style="display:none; width:100%; margin-top:10px; border-radius:8px;"></video>
+                        <button class="primary-btn full-width-btn">Submit for review</button>
+                        <p class="info">Manual admin review • Data encrypted</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+<!-- Persona SDK -->
+<script src="https://cdn.withpersona.com/dist/persona-v5.0.0.js"></script>
+
+<script>
+    // This script tag needs to be here because it references elements on this page
+    function startCamera() {
+        const camera = document.getElementById("camera");
+        camera.style.display = "block";
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                camera.srcObject = stream;
+            })
+            .catch(error => {
+                alert("Camera access denied or unavailable.");
+            });
+    }
+
+    // =====================================================
+    // PERSONA IDENTITY VERIFICATION
+    // =====================================================
+    
+    <% if (!user.aadhaarVerified) { %>
+    document.addEventListener('DOMContentLoaded', function() {
+        const startVerificationBtn = document.getElementById('start-verification-btn');
+        
+        if (startVerificationBtn) {
+            startVerificationBtn.addEventListener('click', async function() {
+                try {
+                    // Show loading state
+                    startVerificationBtn.disabled = true;
+                    startVerificationBtn.textContent = 'Loading...';
+                    
+                    // Get Persona config from backend
+                    const configResponse = await fetch('/verify/persona-config');
+                    const config = await configResponse.json();
+                    
+                    // Debug: Log the user ID being sent
+                    const userId = '<%= user._id %>';
+                    console.log('\n========================================');
+                    console.log('🔍 PERSONA DEBUG INFO');
+                    console.log('========================================');
+                    console.log('👤 User ID being sent to Persona:', userId);
+                    console.log('📧 User Email:', '<%= user.email %>');
+                    console.log('🏪 Template ID:', config.templateId);
+                    console.log('🌐 Environment ID:', config.environmentId);
+                    console.log('========================================\n');
+                    
+                    // Validate user ID
+                    if (!userId || userId === 'undefined' || userId === '') {
+                        alert('❌ ERROR: No user ID available. Please try logging out and back in.');
+                        startVerificationBtn.disabled = false;
+                        startVerificationBtn.textContent = 'Start Identity Verification';
+                        return;
+                    }
+                    
+                    // Initialize Persona Client
+                    const client = new Persona.Client({
+                        templateId: config.templateId,
+                        environmentId: config.environmentId,
+                        referenceId: userId, // Pass user ID to Persona
+                        
+                        // Callbacks
+                        onReady: () => {
+                            console.log('✅ Persona client ready');
+                            client.open();
+                        },
+                        
+                        onComplete: ({ inquiryId, status, fields }) => {
+                            console.log('✅ Verification completed');
+                            console.log('Inquiry ID:', inquiryId);
+                            console.log('Status:', status);
+                            
+                            // Show success message to user
+                            const card = startVerificationBtn.closest('.card');
+                            card.innerHTML = `
+                                <h2>🔒 Government ID Verification</h2>
+                                <div style="padding: 20px; background: #fff3cd; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 48px; margin-bottom: 10px;">⏳</div>
+                                    <p style="color: #856404; font-weight: 600; margin: 0;">Verification Submitted!</p>
+                                    <p style="color: #856404; margin: 5px 0 0 0; font-size: 14px;">
+                                        We're reviewing your documents. You'll be notified when the verification is complete.
+                                    </p>
+                                    <p style="color: #856404; margin: 10px 0 0 0; font-size: 12px;">
+                                        Inquiry ID: ${inquiryId}
+                                    </p>
+                                </div>
+                                <p class="info" style="margin-top: 15px;">
+                                    ℹ️ This usually takes just a few seconds in sandbox mode. 
+                                    Refresh the page to see your updated verification status.
+                                </p>
+                            `;
+                        },
+                        
+                        onCancel: ({ inquiryId, sessionToken }) => {
+                            console.log('❌ Verification cancelled');
+                            startVerificationBtn.disabled = false;
+                            startVerificationBtn.textContent = 'Start Identity Verification';
+                            alert('Verification cancelled. You can restart the process anytime.');
+                        },
+                        
+                        onError: (error) => {
+                            console.error('❌ Verification error:', error);
+                            startVerificationBtn.disabled = false;
+                            startVerificationBtn.textContent = 'Start Identity Verification';
+                            alert('An error occurred during verification. Please try again.');
+                        }
+                    });
+                    
+                } catch (error) {
+                    console.error('Error starting verification:', error);
+                    startVerificationBtn.disabled = false;
+                    startVerificationBtn.textContent = 'Start Identity Verification';
+                    alert('Failed to start verification. Please try again.');
+                }
+            });
+        }
+    });
+    <% } %>
+</script>

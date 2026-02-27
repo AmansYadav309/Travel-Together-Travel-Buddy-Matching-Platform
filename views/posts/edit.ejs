@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/css/feeds_new.css">
+</head>
+<body>
+    <div class="form-container">
+  <div class="form-card">
+      <h1 class="form-title">Edit Your Post</h1>
+      <p class="form-subtitle">Make changes to your post and share it with the community.</p>
+      
+      <form action="/feeds/<%= post._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+          
+          <div class="form-group">
+              <label for="content">Your Message</label>
+              <textarea 
+                  id="content" 
+                  name="post[content]" 
+                  rows="6" 
+                  required
+              ><%= post.content %></textarea>
+          </div>
+          
+          <div class="form-group">
+              <label for="category">Choose a Category</label>
+              <select id="category" name="post[category]" required>
+                  <option value="Story" <%= post.category === 'Story' ? 'selected' : '' %>>Story</option>
+                  <option value="Deal" <%= post.category === 'Deal' ? 'selected' : '' %>>Travel Deal</option>
+                  <option value="Warning" <%= post.category === 'Warning' ? 'selected' : '' %>>Safety Warning</option>
+                  <option value="Question" <%= post.category === 'Question' ? 'selected' : '' %>>Question</option>
+              </select>
+          </div>
+
+          <div class="form-group">
+              <label for="image">Upload New Image (Optional)</label>
+              <input 
+                  type="file" 
+                  id="image" 
+                  name="imageUrl"
+              >
+          </div>
+
+          <div class="form-group">
+              <label for="tags">Tags (Optional, comma-separated)</label>
+              <input 
+                  type="text" 
+                  id="tags" 
+                  name="post[tags]" 
+                  value="<%= post.tags.join(', ') %>"
+              >
+          </div>
+
+          <div class="form-group">
+              <button type="submit" class="submit-btn">Update Post</button>
+          </div>
+      </form>
+  </div>
+</div>
+
+</body>
+</html>

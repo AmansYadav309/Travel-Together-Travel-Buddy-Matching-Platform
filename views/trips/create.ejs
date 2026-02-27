@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Trip - Plan Your Adventure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-attachment: fixed;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .step-content {
+      animation: fadeIn 0.4s ease-out;
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+    
+    input:focus, textarea:focus {
+      transform: scale(1.005);
+      transition: transform 0.2s ease;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8">
+  
+  <div class="max-w-4xl mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30">
+        <i data-lucide="plane" class="w-4 h-4 text-white"></i>
+        <span class="text-white font-semibold text-sm">Trip Planning Wizard</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-3 tracking-tight drop-shadow-lg">
+        Plan Your Next Adventure
+      </h1>
+      <p class="text-lg text-white/90 max-w-xl mx-auto">Create your trip in 3 easy steps</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between max-w-2xl mx-auto bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30">
+        <div class="flex flex-col items-center flex-1">
+          <div id="step1-circle" class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-lg mb-2 shadow-lg transition-all duration-300">
+            1
+          </div>
+          <span id="step1-label" class="text-xs font-semibold text-white">What & When</span>
+        </div>
+        <div class="flex-1 h-1.5 bg-white/30 mx-3 rounded-full overflow-hidden" id="progress-line-1">
+          <div id="progress-fill-1" class="h-full bg-white/30 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+          <div id="step2-circle" class="w-12 h-12 rounded-xl bg-white/30 text-white flex items-center justify-center font-bold text-lg mb-2 transition-all duration-300">
+            2
+          </div>
+          <span id="step2-label" class="text-xs text-white/70">How & Why</span>
+        </div>
+        <div class="flex-1 h-1.5 bg-white/30 mx-3 rounded-full overflow-hidden" id="progress-line-2">
+          <div id="progress-fill-2" class="h-full bg-white/30 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+          <div id="step3-circle" class="w-12 h-12 rounded-xl bg-white/30 text-white flex items-center justify-center font-bold text-lg mb-2 transition-all duration-300">
+            3
+          </div>
+          <span id="step3-label" class="text-xs text-white/70">Review</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="glass-effect rounded-2xl shadow-xl p-6 md:p-8">
+      <form id="tripForm" method="POST" action="/trips/create">
+        
+        <!-- Step 1: What & When -->
+        <div id="step1" class="step-content">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="p-2 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg">
+              <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">The "What & When"</h2>
+              <p class="text-sm text-gray-600">Where and when are you going?</p>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Trip Name -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl border border-indigo-100">
+              <label for="tripName" class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-2">
+                <i data-lucide="tag" class="w-3.5 h-3.5 text-indigo-600"></i>
+                Trip Name <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="tripName" 
+                name="tripName" 
+                required
+                placeholder='e.g., "Summer in Goa", "Paris Adventure"'
+                class="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 transition-all text-base font-medium"
+              >
+            </div>
+
+            <!-- Destination -->
+            <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-xl border border-purple-100">
+              <label for="destination" class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-2">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-purple-600"></i>
+                Destination <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="destination" 
+                name="destination" 
+                required
+                placeholder='e.g., "Goa, India", "Paris, France"'
+                class="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-purple-200 focus:border-purple-500 transition-all text-base font-medium"
+              >
+            </div>
+
+            <!-- Dates -->
+            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-xl border border-emerald-100">
+              <label class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-3">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-600"></i>
+                When? <span class="text-red-500">*</span>
+              </label>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div>
+                  <label for="startDate" class="block text-xs font-medium text-gray-600 mb-1.5">
+                    Start Date
+                  </label>
+                  <input 
+                    type="date" 
+                    id="startDate" 
+                    name="startDate" 
+                    required
+                    class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-200 focus:border-emerald-500 transition-all text-sm font-medium"
+                  >
+                </div>
+                <div>
+                  <label for="endDate" class="block text-xs font-medium text-gray-600 mb-1.5">
+                    End Date
+                  </label>
+                  <input 
+                    type="date" 
+                    id="endDate" 
+                    name="endDate" 
+                    required
+                    class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-200 focus:border-emerald-500 transition-all text-sm font-medium"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Flexible Dates -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-100">
+              <div class="flex items-start">
+                <input 
+                  type="checkbox" 
+                  id="flexibleDates" 
+                  name="flexibleDates"
+                  class="mt-0.5 h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                >
+                <label for="flexibleDates" class="ml-3 cursor-pointer">
+                  <span class="flex items-center gap-2 text-sm font-semibold text-gray-800">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i>
+                    My dates are flexible
+                  </span>
+                  <span class="block text-xs text-gray-600 mt-0.5">Match with overlapping dates</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button 
+              type="button" 
+              onclick="nextStep(2)"
+              class="group px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-lg hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 transition-all shadow-lg hover:shadow-xl card-hover"
+            >
+              <span class="flex items-center gap-2">
+                Next: Travel Style 
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: How & Why -->
+        <div id="step2" class="step-content hidden">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="p-2 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg">
+              <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">Define Your Trip's Vibe</h2>
+              <p class="text-sm text-gray-600">How are you planning to travel?</p>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Trip Description -->
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl border border-indigo-100">
+              <label for="tripDescription" class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-2">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-indigo-600"></i>
+                Describe your trip <span class="text-red-500">*</span>
+              </label>
+              <textarea 
+                id="tripDescription" 
+                name="tripDescription" 
+                required
+                rows="3"
+                placeholder="Looking for 1-2 people to explore beaches, try local food, and light trekking..."
+                class="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 transition-all resize-none text-sm"
+              ></textarea>
+            </div>
+
+            <!-- Budget -->
+            <div>
+              <label class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-3">
+                <i data-lucide="wallet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                Budget <span class="text-red-500">*</span>
+              </label>
+              <div class="grid md:grid-cols-3 gap-3">
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="budget" value="Budget" required class="peer sr-only">
+                  <div class="h-full border-2 border-gray-200 rounded-xl p-4 transition-all peer-checked:border-indigo-500 peer-checked:bg-gradient-to-br peer-checked:from-indigo-50 peer-checked:to-purple-50 hover:border-indigo-300 hover:shadow-md card-hover">
+                    <div class="text-3xl mb-2">💰</div>
+                    <h4 class="font-bold text-base text-gray-900 mb-1">Budget</h4>
+                    <p class="text-xs text-gray-600">Hostels, Street Food</p>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="budget" value="Mid-Range" required class="peer sr-only">
+                  <div class="h-full border-2 border-gray-200 rounded-xl p-4 transition-all peer-checked:border-indigo-500 peer-checked:bg-gradient-to-br peer-checked:from-indigo-50 peer-checked:to-purple-50 hover:border-indigo-300 hover:shadow-md card-hover">
+                    <div class="text-3xl mb-2">🏨</div>
+                    <h4 class="font-bold text-base text-gray-900 mb-1">Mid-Range</h4>
+                    <p class="text-xs text-gray-600">Guesthouses, Cafes</p>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="budget" value="Luxury" required class="peer sr-only">
+                  <div class="h-full border-2 border-gray-200 rounded-xl p-4 transition-all peer-checked:border-indigo-500 peer-checked:bg-gradient-to-br peer-checked:from-indigo-50 peer-checked:to-purple-50 hover:border-indigo-300 hover:shadow-md card-hover">
+                    <div class="text-3xl mb-2">✨</div>
+                    <h4 class="font-bold text-base text-gray-900 mb-1">Luxury</h4>
+                    <p class="text-xs text-gray-600">Hotels, Fine Dining</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Trip Pace -->
+            <div>
+              <label class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-3">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-600"></i>
+                Pace <span class="text-red-500">*</span>
+              </label>
+              <div class="grid md:grid-cols-2 gap-3">
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="tripPace" value="Fast-Paced" required class="peer sr-only">
+                  <div class="h-full border-2 border-gray-200 rounded-xl p-4 transition-all peer-checked:border-purple-500 peer-checked:bg-gradient-to-br peer-checked:from-purple-50 peer-checked:to-pink-50 hover:border-purple-300 hover:shadow-md card-hover">
+                    <div class="text-4xl mb-2">⚡</div>
+                    <h4 class="font-bold text-base text-gray-900 mb-1">Fast-Paced</h4>
+                    <p class="text-xs text-gray-600">See everything, wake up early</p>
+                  </div>
+                </label>
+                <label class="relative cursor-pointer group">
+                  <input type="radio" name="tripPace" value="Relaxed" required class="peer sr-only">
+                  <div class="h-full border-2 border-gray-200 rounded-xl p-4 transition-all peer-checked:border-purple-500 peer-checked:bg-gradient-to-br peer-checked:from-purple-50 peer-checked:to-pink-50 hover:border-purple-300 hover:shadow-md card-hover">
+                    <div class="text-4xl mb-2">🌴</div>
+                    <h4 class="font-bold text-base text-gray-900 mb-1">Relaxed</h4>
+                    <p class="text-xs text-gray-600">Soak it in, no alarms</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Trip Visibility -->
+            <div class="bg-gradient-to-r from-slate-50 to-gray-50 p-4 rounded-xl border border-slate-100">
+              <label class="flex items-center gap-2 text-xs font-semibold text-gray-800 mb-3">
+                <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-600"></i>
+                Visibility <span class="text-red-500">*</span>
+              </label>
+              <div class="space-y-2">
+                <label class="flex items-start cursor-pointer p-3 rounded-lg border-2 border-gray-200 hover:border-indigo-300 transition-all card-hover has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50">
+                  <input type="radio" name="tripVisibility" value="Public" checked class="mt-0.5 h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                  <div class="ml-3 flex-1">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="globe-2" class="w-4 h-4 text-indigo-600"></i>
+                      <span class="text-sm font-bold text-gray-900">Public</span>
+                    </div>
+                    <span class="block text-xs text-gray-600 mt-0.5">Show on profile and search</span>
+                  </div>
+                </label>
+                <label class="flex items-start cursor-pointer p-3 rounded-lg border-2 border-gray-200 hover:border-indigo-300 transition-all card-hover has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50">
+                  <input type="radio" name="tripVisibility" value="Private" class="mt-0.5 h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                  <div class="ml-3 flex-1">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="lock" class="w-4 h-4 text-gray-600"></i>
+                      <span class="text-sm font-bold text-gray-900">Private</span>
+                    </div>
+                    <span class="block text-xs text-gray-600 mt-0.5">Only invited people can see</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-between">
+            <button 
+              type="button" 
+              onclick="previousStep(1)"
+              class="group px-6 py-3 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded-lg hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all shadow-md"
+            >
+              <span class="flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+                Back
+              </span>
+            </button>
+            <button 
+              type="button" 
+              onclick="nextStep(3)"
+              class="group px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-lg hover:from-purple-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-purple-300 transition-all shadow-lg card-hover"
+            >
+              <span class="flex items-center gap-2">
+                Next: Review 
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Save -->
+        <div id="step3" class="step-content hidden">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-3 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl">
+              <i data-lucide="check-circle" class="w-8 h-8 text-white"></i>
+            </div>
+            <div>
+              <h2 class="text-3xl font-bold text-gray-900 mb-1">Review Your Trip</h2>
+              <p class="text-gray-600">Everything looks good?</p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 rounded-3xl p-8 border-2 border-indigo-200 shadow-inner space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+              <h3 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Trip Name</h3>
+              <p id="review-tripName" class="text-2xl font-bold text-gray-900"></p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i>
+                  <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Destination</h3>
+                </div>
+                <p id="review-destination" class="text-lg font-bold text-gray-900"></p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="calendar" class="w-4 h-4 text-indigo-600"></i>
+                  <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Dates</h3>
+                </div>
+                <p id="review-dates" class="text-lg font-bold text-gray-900"></p>
+              </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="message-square" class="w-4 h-4 text-indigo-600"></i>
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Description</h3>
+              </div>
+              <p id="review-description" class="text-base text-gray-800 leading-relaxed"></p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i>
+                  <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Budget</h3>
+                </div>
+                <p id="review-budget" class="text-lg font-bold text-gray-900"></p>
+              </div>
+              <div class="bg-white rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="zap" class="w-4 h-4 text-yellow-600"></i>
+                  <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Pace</h3>
+                </div>
+                <p id="review-pace" class="text-lg font-bold text-gray-900"></p>
+              </div>
+              <div class="bg-white rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="eye" class="w-4 h-4 text-slate-600"></i>
+                  <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Visibility</h3>
+                </div>
+                <p id="review-visibility" class="text-lg font-bold text-gray-900"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-between">
+            <button 
+              type="button" 
+              onclick="previousStep(2)"
+              class="group px-8 py-4 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded-xl hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-4 focus:ring-gray-200 transition-all shadow-md hover:shadow-lg"
+            >
+              <span class="flex items-center gap-3">
+                <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i>
+                Back
+              </span>
+            </button>
+            <button 
+              type="submit"
+              class="group px-12 py-5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white font-black text-lg rounded-xl hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-600 focus:outline-none focus:ring-4 focus:ring-emerald-300 transition-all shadow-2xl hover:shadow-3xl card-hover pulse-glow"
+            >
+              <span class="flex items-center gap-3">
+                <i data-lucide="rocket" class="w-6 h-6"></i>
+                Save & Find Buddies 🚀
+              </span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    document.addEventListener('DOMContentLoaded', function() {
+      lucide.createIcons();
+      console.log('✅ Page loaded, icons initialized');
+    });
+    
+    let currentStep = 1;
+
+    function nextStep(step) {
+      console.log('🔹 Moving from step', currentStep, 'to step', step);
+      console.log('🔹 Current step element exists:', !!document.getElementById(`step${currentStep}`));
+      console.log('🔹 Next step element exists:', !!document.getElementById(`step${step}`));
+      
+      // Validate current step
+      const validationPassed = validateStep(currentStep);
+      console.log('🔹 Validation passed:', validationPassed);
+      
+      if (!validationPassed) {
+        console.log('❌ Validation failed for step', currentStep);
+        return false;
+      }
+      
+      console.log('✅ Validation passed for step', currentStep);
+
+      // Hide current step - FORCE REMOVE ALL CLASSES AND ADD HIDDEN
+      const currentStepEl = document.getElementById(`step${currentStep}`);
+      if (currentStepEl) {
+        currentStepEl.className = 'step-content hidden';
+        currentStepEl.style.display = 'none'; // Force hide
+        console.log('👁️ Hidden step', currentStep);
+      } else {
+        console.error('❌ Could not find step element:', `step${currentStep}`);
+      }
+      
+      // Update progress
+      currentStep = step;
+      updateProgress();
+      
+      // Show next step - FORCE REMOVE HIDDEN AND SHOW
+      const nextStepEl = document.getElementById(`step${currentStep}`);
+      if (nextStepEl) {
+        nextStepEl.className = 'step-content'; // Remove hidden class
+        nextStepEl.style.display = 'block'; // Force show
+        console.log('👁️ Showing step', currentStep);
+        console.log('👁️ Step', currentStep, 'classes:', nextStepEl.className);
+        console.log('👁️ Step', currentStep, 'display:', nextStepEl.style.display);
+      } else {
+        console.error('❌ Could not find step element:', `step${currentStep}`);
+      }
+      
+      // If moving to step 3, populate review
+      if (currentStep === 3) {
+        populateReview();
+      }
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Re-initialize Lucide icons for new step
+      setTimeout(() => {
+        lucide.createIcons();
+        console.log('✅ Icons reinitialized for step', currentStep);
+      }, 100);
+      
+      return true;
+    }
+
+    function previousStep(step) {
+      console.log('⬅️ Going back to step', step);
+      const currentStepEl = document.getElementById(`step${currentStep}`);
+      if (currentStepEl) {
+        currentStepEl.className = 'step-content hidden';
+        currentStepEl.style.display = 'none';
+      }
+      
+      currentStep = step;
+      updateProgress();
+      
+      const nextStepEl = document.getElementById(`step${currentStep}`);
+      if (nextStepEl) {
+        nextStepEl.className = 'step-content';
+        nextStepEl.style.display = 'block';
+      }
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => lucide.createIcons(), 100);
+    }
+    
+    function validateStep(stepNum) {
+      console.log('🔍 Validating step', stepNum);
+      const currentStepElement = document.getElementById(`step${stepNum}`);
+      if (!currentStepElement) {
+        console.error('❌ Step element not found:', stepNum);
+        return false;
+      }
+      
+      let isValid = true;
+      let errorMessage = '';
+
+      // Get all required inputs (exclude checkbox for flexible dates)
+      const inputs = currentStepElement.querySelectorAll('input[required]:not([type="checkbox"]), textarea[required]');
+      console.log('📋 Found', inputs.length, 'required inputs in step', stepNum);
+      
+      inputs.forEach((input, index) => {
+        console.log(`Checking input ${index + 1}:`, input.type, input.name, 'Value:', input.value);
+        
+        if (input.type === 'radio') {
+          const radioGroup = currentStepElement.querySelectorAll(`input[name="${input.name}"]`);
+          const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+          console.log(`Radio group "${input.name}" checked:`, isChecked);
+          if (!isChecked) {
+            isValid = false;
+            errorMessage = `Please select ${input.name.replace(/([A-Z])/g, ' $1').toLowerCase()}`;
+          }
+        } else if (input.type === 'date') {
+          if (!input.value) {
+            isValid = false;
+            input.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+            errorMessage = 'Please fill in all date fields';
+            console.log('❌ Date field empty:', input.name);
+          } else {
+            input.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+            console.log('✅ Date field valid:', input.name, input.value);
+          }
+        } else if (!input.value || !input.value.trim()) {
+          isValid = false;
+          input.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+          errorMessage = 'Please fill in all required fields';
+          console.log('❌ Field empty:', input.name);
+        } else {
+          input.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+          console.log('✅ Field valid:', input.name);
+        }
+      });
+      
+      // Additional date validation for step 1
+      if (stepNum === 1) {
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        console.log('Dates - Start:', startDate, 'End:', endDate);
+        
+        if (startDate && endDate && new Date(startDate) >= new Date(endDate)) {
+          isValid = false;
+          errorMessage = 'End date must be after start date';
+          document.getElementById('endDate').classList.add('border-red-500', 'ring-2', 'ring-red-200');
+          console.log('❌ End date must be after start date');
+        } else if (startDate && endDate) {
+          console.log('✅ Dates are valid');
+        }
+      }
+
+      console.log('Validation result:', isValid ? '✅ Valid' : '❌ Invalid -', errorMessage);
+      
+      if (!isValid) {
+        showNotification(errorMessage || 'Please fill in all required fields', 'error');
+      }
+      
+      return isValid;
+    }
+    
+    function showNotification(message, type = 'error') {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = `fixed top-6 right-6 px-6 py-4 rounded-xl shadow-2xl z-50 transform transition-all duration-300 ${
+        type === 'error' 
+          ? 'bg-red-500 text-white' 
+          : 'bg-green-500 text-white'
+      }`;
+      notification.innerHTML = `
+        <div class="flex items-center gap-3">
+          <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-5 h-5"></i>
+          <span class="font-semibold">${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      lucide.createIcons();
+      
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateY(0)';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        notification.style.transform = 'translateY(-150%)';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    function updateProgress() {
+      console.log('🔄 Updating progress for step', currentStep);
+      // Reset all
+      for (let i = 1; i <= 3; i++) {
+        const circle = document.getElementById(`step${i}-circle`);
+        const label = document.getElementById(`step${i}-label`);
+        
+        if (i < currentStep) {
+          circle.className = 'w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-2 shadow-lg transition-all duration-300';
+          circle.innerHTML = '<i data-lucide="check" class="w-6 h-6"></i>';
+          label.className = 'text-xs font-semibold text-white';
+        } else if (i === currentStep) {
+          circle.className = 'w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-bold text-lg mb-2 shadow-lg transition-all duration-300';
+          circle.innerHTML = i;
+          label.className = 'text-xs font-semibold text-white';
+        } else {
+          circle.className = 'w-12 h-12 rounded-xl bg-white/30 text-white flex items-center justify-center font-bold text-lg mb-2 transition-all duration-300';
+          circle.innerHTML = i;
+          label.className = 'text-xs text-white/70';
+        }
+      }
+      
+      // Update progress lines
+      const progress1 = document.getElementById('progress-fill-1');
+      const progress2 = document.getElementById('progress-fill-2');
+      
+      if (currentStep >= 2) {
+        progress1.className = 'h-full bg-gradient-to-r from-green-500 to-emerald-500 transition-all duration-500 rounded-full';
+        progress1.style.width = '100%';
+      } else {
+        progress1.className = 'h-full bg-white/30 transition-all duration-500 rounded-full';
+        progress1.style.width = '0%';
+      }
+      
+      if (currentStep >= 3) {
+        progress2.className = 'h-full bg-gradient-to-r from-green-500 to-emerald-500 transition-all duration-500 rounded-full';
+        progress2.style.width = '100%';
+      } else {
+        progress2.className = 'h-full bg-white/30 transition-all duration-500 rounded-full';
+        progress2.style.width = '0%';
+      }
+      
+      // Re-initialize icons
+      setTimeout(() => lucide.createIcons(), 50);
+    }
+
+    function populateReview() {
+      document.getElementById('review-tripName').textContent = document.getElementById('tripName').value;
+      document.getElementById('review-destination').textContent = document.getElementById('destination').value;
+      
+      const startDate = new Date(document.getElementById('startDate').value).toLocaleDateString();
+      const endDate = new Date(document.getElementById('endDate').value).toLocaleDateString();
+      const flexible = document.getElementById('flexibleDates').checked ? ' (Flexible)' : '';
+      document.getElementById('review-dates').textContent = `${startDate} - ${endDate}${flexible}`;
+      
+      document.getElementById('review-description').textContent = document.getElementById('tripDescription').value;
+      document.getElementById('review-budget').textContent = document.querySelector('input[name="budget"]:checked')?.value || '';
+      document.getElementById('review-pace').textContent = document.querySelector('input[name="tripPace"]:checked')?.value || '';
+      document.getElementById('review-visibility').textContent = document.querySelector('input[name="tripVisibility"]:checked')?.value || '';
+    }
+
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('startDate').setAttribute('min', today);
+    document.getElementById('endDate').setAttribute('min', today);
+
+    // Update end date minimum when start date changes
+    document.getElementById('startDate').addEventListener('change', function() {
+      document.getElementById('endDate').setAttribute('min', this.value);
+    });
+  </script>
+
+</body>
+</html>

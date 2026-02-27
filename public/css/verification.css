@@ -1,0 +1,411 @@
+/* ============================================== */
+/* 1. VARIABLES & GENERAL STYLES         */
+/* ============================================== */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    --secondary: #8b5cf6;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --muted: #9ca3af;
+    --bg: #f9fafb;
+    --card: #FFFFFF;
+    --border: #e5e7eb;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --radius: 12px;
+    --radius-lg: 16px;
+    
+    /* Status colors */
+    --status-pending-bg: #fef3c7;
+    --status-pending-text: #92400e;
+    --status-connected-bg: #d1fae5;
+    --status-connected-text: #065f46;
+    --status-not-linked-bg: #fee2e2;
+    --status-not-linked-text: #991b1b;
+    --status-not-submitted-bg: #e0e7ff;
+    --status-not-submitted-text: #3730a3;
+}
+
+.verification-page {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    margin: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.verification-page .container {
+    max-width: 1100px;
+    margin: 100px auto;
+    padding: 0 20px;
+}
+
+.verification-page .verification-container {
+    max-width: 1400px;
+    margin: 100px auto;
+    padding: 0 24px;
+}
+
+.verification-page h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.verification-page .subtitle {
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* ============================================== */
+/* 2. TWO-COLUMN LAYOUT                          */
+/* ============================================== */
+.verification-page .verification-wrapper {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.verification-page .verification-status-sidebar {
+    position: sticky;
+    top: 120px;
+    height: fit-content;
+}
+
+.verification-page .verification-cards-container {
+    min-width: 0;
+}
+
+/* ============================================== */
+/* 3. GRID & CARD REFINEMENTS            */
+/* ============================================== */
+.verification-page .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px; /* Slightly more gap */
+}
+
+/* Responsive: Stack on mobile/tablet */
+@media (max-width: 1024px) {
+    .verification-page .verification-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .verification-page .verification-status-sidebar {
+        position: static;
+        order: -1;
+    }
+    
+    .verification-page .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .verification-page h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .verification-page .verification-container {
+        margin: 80px auto 40px;
+        padding: 0 16px;
+    }
+    
+    .verification-page h1 {
+        font-size: 24px;
+    }
+    
+    .verification-page .card {
+        padding: 20px;
+    }
+    
+    .verification-page .upload-btns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.verification-page .card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.verification-page .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.verification-page .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.verification-page .card:hover::before {
+    opacity: 1;
+}
+
+.verification-page .card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+}
+
+.verification-page .card p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.verification-page .card .info {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+    text-align: center;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: var(--radius);
+}
+
+/* ============================================== */
+/* 3. SLEEKER BUTTONS & INPUTS                */
+/* ============================================== */
+.verification-page input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text);
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.verification-page input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    background-color: #ffffff;
+}
+
+.verification-page .primary-btn,
+.verification-page .secondary-btn {
+    border: none;
+    border-radius: var(--radius);
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.verification-page .primary-btn {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.verification-page .primary-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.verification-page .primary-btn:hover::before {
+    left: 100%;
+}
+
+.verification-page .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.verification-page .primary-btn:active {
+    transform: translateY(0);
+}
+
+.verification-page .secondary-btn {
+    background: white;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.verification-page .secondary-btn:hover {
+    background: var(--bg);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.verification-page .full-width-btn {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* ============================================== */
+/* 4. STATUS CARD STYLES               */
+/* ============================================== */
+.verification-page .status-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none !important;
+    box-shadow: 0 20px 40px -10px rgba(102, 126, 234, 0.4) !important;
+}
+
+.verification-page .status-card h2 {
+    color: white !important;
+    font-size: 18px !important;
+    margin-bottom: 20px !important;
+}
+
+.verification-page .status-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.verification-page .status-card li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0; /* Increased from 14px to 16px for more space */
+    font-weight: 500;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    margin-bottom: 4px; /* Added margin for additional spacing */
+}
+
+.verification-page .status-card li:last-child {
+    border-bottom: none;
+}
+
+.verification-page .status {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.verification-page .status.pending { color: var(--status-pending-text); }
+.verification-page .status.connected { color: var(--status-connected-text); }
+.verification-page .status.not-linked { color: var(--status-not-linked-text); }
+.verification-page .status.not-submitted { color: var(--status-not-submitted-text); }
+
+.verification-page .social-input-group .primary-btn {
+    white-space: nowrap; /* This is the magic line that prevents text wrapping */
+    flex-shrink: 0;    /* This prevents the button from being squished by the input field */
+}
+
+.verification-page .social-input-group input {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+.verification-page .upload-btns {
+    display: grid; /* Using grid for equal width */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* ============================================== */
+/* 6. ALERT MESSAGES                             */
+/* ============================================== */
+.verification-page .alert {
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 2px solid;
+    animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.verification-page .alert-success {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.verification-page .alert-error {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* ============================================== */
+/* 6. SOCIAL MEDIA SECTION                       */
+/* ============================================== */
+.verification-page .social-input-group {
+    margin-bottom: 20px; /* Increased from 16px to 20px for better spacing */
+}
+
+.verification-page .social-input-group:last-of-type {
+    margin-bottom: 0;
+}

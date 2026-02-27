@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Together — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  
+
+  <!-- Main Content (centered) -->
+  <main class="page">
+    <!-- Hero area: left big column + right quick-card -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="eyebrow">New · AI-powered travel matching</div>
+          <h1 class="hero-title">Find the perfect travel buddy.
+            <br>Go further together.</h1>
+
+          <p class="hero-lead">
+            Travel Together matches you with compatible partners based on destination, dates,
+            interests, and travel style. Verified profiles and secure chat keep it safe.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-primary large">Find a Buddy</button>
+            <button class="btn btn-outline large"><a href="#how-it-works" class="btn btn-outline large">How it works</a></button>
+          </div>
+
+          <div class="hero-badges">
+            <span>✔ Aadhaar/LinkedIn verification</span>
+            <span>🔒 Secure chat</span>
+            <span>👥 Group planning</span>
+          </div>
+        </div>
+
+        <!-- QUICK MATCH (right) -->
+        <aside class="quick-card" aria-labelledby="quick-match-title">
+          <div class="quick-card-inner">
+            <h3 id="quick-match-title">Quick match</h3>
+            <p class="muted">Tell us your plan and get instant suggestions.</p>
+
+            <!-- horizontal/compact layout: grid with two columns -->
+            <form class="quick-form" onsubmit="return false;">
+              <div class="row-2">
+                <input aria-label="Your city" placeholder="Your city" />
+                <input aria-label="Destination" placeholder="Destination" />
+              </div>
+
+              <div class="row-2">
+                <input type="date" aria-label="When" />
+                <select aria-label="Preferences">
+                  <option>Preferences</option>
+                  <option>Solo travel</option>
+                  <option>Group trip</option>
+                  <option>Adventure</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary full">Search matches</button>
+            </form>
+
+            <div class="compat-row">
+              <div class="compat-left">
+                <div class="muted small">Compatibility score</div>
+                <div class="progress">
+                  <div class="progress-bar" style="width:92%"></div>
+                </div>
+              </div>
+              <div class="compat-score">92%</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="features-inner">
+        <article class="feature-card">
+          <h4>AI Compatibility Matching</h4>
+          <p class="muted">Smart suggestions based on destination, dates, budget, pace, and interests.</p>
+        </article>
+
+        <article class="feature-card">
+          <h4>Trust & Safety</h4>
+          <p class="muted">Aadhaar/LinkedIn verification, background checks, and admin moderation.</p>
+        </article>
+
+        <article class="feature-card">
+          <h4>Group Planning Tools</h4>
+          <p class="muted">Collaborative itineraries, tasks, polls, and expense splitting.</p>
+        </article>
+
+        <article class="feature-card">
+          <h4>Gamification</h4>
+          <p class="muted">Earn badges, climb leaderboards, and unlock achievements.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="how-inner">
+        <h2>How it works</h2>
+        <p class="muted center">We focused on the core experience so you can start connecting and planning today.</p>
+
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h5>Create profile & verify</h5>
+            <p class="muted">Sign up with Aadhaar/LinkedIn verification and optional background check.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <h5>Set preferences</h5>
+            <p class="muted">Choose destination, dates, budget, pace, interests, and preferences.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <h5>Get AI matches</h5>
+            <p class="muted">We score compatibility and highlight the best fits for your travel style.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <h5>Chat & plan</h5>
+            <p class="muted">Use secure chat and collaborative tools to build itineraries together.</p>
+          </div>
+        </div>
+
+        <div class="how-cta">
+          <button class="btn btn-primary">Start matching</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-width bottom CTA (bleed gradient) -->
+  <section class="bottom-cta">
+    <div class="bottom-inner">
+      <div class="bottom-text">
+        <h3>Ready to meet your perfect travel buddy?</h3>
+        <p>Join a trusted community and start planning unforgettable journeys together.</p>
+      </div>
+      <div class="bottom-buttons">
+        <button class="btn btn-outline">See how it works</button>
+        <button class="btn btn-primary">Find a Buddy</button>
+      </div>
+    </div>
+  </section>
+
+  
+
+</body>
+</html>

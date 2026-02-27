@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Together — Feed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/feed.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="main-content">
+
+  <!-- ✅ Search + Friends suggestion bar -->
+  <div class="feed-header">
+    <div class="search-box">
+      <input type="text" placeholder="Search destinations, travel buddies..." />
+    </div>
+    <div class="friends">
+      <% friends.forEach(friend => { %>
+        <div class="avatar" title="<%= friend.username %>">
+          <img src="<%= friend.avatar %>" alt="<%= friend.username %>" />
+        </div>
+      <% }) %>
+      <button class="find-buddy">+ Find Buddy</button>
+    </div>
+  </div>
+
+  <!-- ✅ Filters -->
+  <div class="feed-filters">
+    <button class="active">Discover</button>
+    <button>Following</button>
+    <button>Travel Tips</button>
+    <button>Destinations</button>
+    <button>Safety</button>
+    <button>Deals</button>
+    <button>Stories</button>
+    <button>Groups</button>
+  </div>
+<div class="create-post-wrapper">
+   <a href="/feeds/new" class="fab-btn">+</a>
+  </div>
+
+  <!-- ✅ Feed Grid -->
+  <div class="feed-grid">
+
+    <% posts.forEach(post => { %>
+      <div class="card">
+        <% if(post.imageUrl) { %>
+          <div class="card-img" style="background:url('<%= post.imageUrl %>') center/cover"></div>
+        <% } %>
+        <div class="card-body">
+          <span class="muted">
+            <% if (post.author) { %>
+              <%= post.author.username %> · <%= post.createdAt ? post.createdAt.toDateString() : 'Recently' %>
+            <% } else { %>
+              Anonymous · <%= post.createdAt ? post.createdAt.toDateString() : 'Recently' %>
+            <% } %>
+          </span>
+          <h3 class="title"><%= post.title || 'Untitled' %></h3>
+          <p><%= post.content ? post.content.substring(0,120) + '...' : 'No content available' %></p>
+          <div style="display: flex; gap: 8px; margin-top: 8px;">
+            <span class="chip"><%= post.category %></span>
+            <% if (post.postType && post.postType !== 'General Story') { %>
+              <span class="chip" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: 500;">
+                <%= post.postType %>
+              </span>
+            <% } %>
+          </div>
+        </div>
+        <div class="card-actions">
+          <i class="fa-regular fa-eye"></i> <%= post.views || 0 %>
+          <i class="fa-regular fa-heart"></i> <%= post.likes ? post.likes.length : 0 %>
+          <i class="fa-regular fa-comment"></i> <%= post.comments ? post.comments.length : 0 %>
+        </div>
+      </div>
+    <% }) %>
+
+    <!-- ✅ Popular + Premium section -->
+    <div class="card popular">
+      <h4>⭐ Popular Posts</h4>
+      <% posts.sort((a,b)=> (b.likes ? b.likes.length : 0) - (a.likes ? a.likes.length : 0)).slice(0,3).forEach(p => { %>
+        <div class="post">
+          <div class="avatar">
+            <img src="<%= p.author && p.author.profilePic ? p.author.profilePic : '/images/default.png' %>" />
+          </div>
+          <div>
+            <div class="name">
+              <% if (p.author) { %>
+                <%= p.author.username %>
+              <% } else { %>
+                Anonymous
+              <% } %>
+            </div>
+            <div><%= p.content ? p.content.substring(0,80) + '...' : 'No content available' %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="card premium">
+      <h4>Find Your Perfect Travel Buddy</h4>
+      <p>Travel Together Premium</p>
+      <div class="card-actions">
+        <i class="fa-regular fa-heart"></i> 6 
+        <i class="fa-regular fa-comment"></i> 1
+      </div>
+    </div>
+
+  </div>
+  </div>
+</body>
+</html>

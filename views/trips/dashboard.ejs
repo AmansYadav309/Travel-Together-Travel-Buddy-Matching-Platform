@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= trip.tripName %> - Trip Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  
+  <%- include('../includes/navbar') %>
+
+  <div class="max-w-7xl mx-auto px-6 py-8 mt-20">
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm text-gray-600 mb-6">
+      <a href="/auth/profile" class="hover:text-indigo-600">Profile</a>
+      <span>/</span>
+      <span class="text-gray-900 font-medium"><%= trip.tripName %></span>
+    </div>
+
+    <!-- Trip Header -->
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 md:p-10 text-white mb-8 shadow-xl">
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold mb-3"><%= trip.tripName %></h1>
+          <div class="flex items-center gap-2 text-indigo-100">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <span class="text-lg"><%= trip.destination %></span>
+          </div>
+        </div>
+        <% if (isCreator) { %>
+          <div class="flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur rounded-lg">
+            <i data-lucide="crown" class="w-5 h-5"></i>
+            <span class="font-medium">Trip Creator</span>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+        <div>
+          <div class="text-indigo-200 text-sm mb-1">Start Date</div>
+          <div class="font-semibold text-lg"><%= new Date(trip.startDate).toLocaleDateString() %></div>
+        </div>
+        <div>
+          <div class="text-indigo-200 text-sm mb-1">End Date</div>
+          <div class="font-semibold text-lg"><%= new Date(trip.endDate).toLocaleDateString() %></div>
+        </div>
+        <div>
+          <div class="text-indigo-200 text-sm mb-1">Budget</div>
+          <div class="font-semibold text-lg"><%= trip.budget %></div>
+        </div>
+        <div>
+          <div class="text-indigo-200 text-sm mb-1">Pace</div>
+          <div class="font-semibold text-lg"><%= trip.tripPace %></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Main Content -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Trip Description -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <i data-lucide="file-text" class="w-5 h-5 text-indigo-600"></i>
+            Trip Description
+          </h2>
+          <p class="text-gray-700 leading-relaxed"><%= trip.tripDescription %></p>
+        </div>
+
+        <!-- Participants -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <i data-lucide="users" class="w-5 h-5 text-indigo-600"></i>
+            Participants
+            <span class="ml-auto text-sm font-normal text-gray-500">
+              <%= trip.participants.filter(p => p.status === 'accepted').length %> joined
+            </span>
+          </h2>
+
+          <% if (trip.participants.length === 0) { %>
+            <div class="text-center py-8">
+              <div class="text-4xl mb-3">👥</div>
+              <p class="text-gray-600">No participants yet. Invite buddies to join!</p>
+              <% if (isCreator) { %>
+                <a 
+                  href="/trips/<%= trip._id %>/matches" 
+                  class="mt-4 inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-all"
+                >
+                  <i data-lucide="user-plus" class="w-5 h-5"></i>
+                  Find & Invite Buddies
+                </a>
+              <% } %>
+            </div>
+          <% } else { %>
+            <div class="space-y-3">
+              <% trip.participants.forEach(participant => { %>
+                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <img 
+                    src="<%= participant.user.profilePic || 'https://placehold.co/200x200/EFEFEF/333?text=User' %>" 
+                    alt="<%= participant.user.username %>"
+                    class="w-12 h-12 rounded-full object-cover border-2 border-white"
+                  >
+                  <div class="flex-1">
+                    <h3 class="font-semibold text-gray-900"><%= participant.user.username %></h3>
+                    <p class="text-sm text-gray-600">
+                      <%= participant.user.location || 'Location not set' %>
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <% if (participant.status === 'accepted') { %>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
+                        ✓ Joined
+                      </span>
+                    <% } else if (participant.status === 'pending') { %>
+                      <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-medium rounded-full">
+                        ⏳ Pending
+                      </span>
+                    <% } else { %>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full">
+                        Declined
+                      </span>
+                    <% } %>
+                    <a 
+                      href="/auth/profile/<%= participant.user._id %>" 
+                      class="px-3 py-1 bg-white border border-gray-200 text-gray-700 text-xs font-medium rounded-lg hover:bg-gray-50 transition-all"
+                    >
+                      View Profile
+                    </a>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Pending Invitations (Creator Only) -->
+        <% if (isCreator && trip.invitations.length > 0) { %>
+          <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <i data-lucide="mail" class="w-5 h-5 text-indigo-600"></i>
+              Pending Invitations
+              <span class="ml-auto text-sm font-normal text-gray-500">
+                <%= trip.invitations.filter(inv => inv.status === 'pending').length %> pending
+              </span>
+            </h2>
+
+            <div class="space-y-3">
+              <% trip.invitations.forEach(invitation => { %>
+                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <img 
+                    src="<%= invitation.user.profilePic || 'https://placehold.co/200x200/EFEFEF/333?text=User' %>" 
+                    alt="<%= invitation.user.username %>"
+                    class="w-12 h-12 rounded-full object-cover border-2 border-white"
+                  >
+                  <div class="flex-1">
+                    <h3 class="font-semibold text-gray-900"><%= invitation.user.username %></h3>
+                    <p class="text-sm text-gray-600">
+                      Invited <%= new Date(invitation.sentAt).toLocaleDateString() %>
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <% if (invitation.status === 'pending') { %>
+                      <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-medium rounded-full">
+                        ⏳ Pending
+                      </span>
+                    <% } else if (invitation.status === 'accepted') { %>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
+                        ✓ Accepted
+                      </span>
+                    <% } else { %>
+                      <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-medium rounded-full">
+                        ✗ Declined
+                      </span>
+                    <% } %>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <!-- Trip Status -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Trip Status</h3>
+          
+          <div class="space-y-4">
+            <div>
+              <div class="text-sm text-gray-600 mb-2">Current Status</div>
+              <div class="px-4 py-2 bg-indigo-50 text-indigo-700 font-medium rounded-lg text-center">
+                <%= trip.status.charAt(0).toUpperCase() + trip.status.slice(1) %>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-sm text-gray-600 mb-2">Visibility</div>
+              <div class="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-lg">
+                <i data-lucide="<%= trip.tripVisibility === 'Public' ? 'globe' : 'lock' %>" class="w-4 h-4 text-gray-600"></i>
+                <span class="font-medium text-gray-900"><%= trip.tripVisibility %></span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-sm text-gray-600 mb-2">Flexible Dates</div>
+              <div class="flex items-center gap-2 px-4 py-2 bg-gray-50 rounded-lg">
+                <% if (trip.flexibleDates) { %>
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-600"></i>
+                  <span class="font-medium text-gray-900">Yes</span>
+                <% } else { %>
+                  <i data-lucide="x-circle" class="w-4 h-4 text-gray-600"></i>
+                  <span class="font-medium text-gray-900">No</span>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Quick Actions</h3>
+          
+          <div class="space-y-2">
+            <% if (isCreator) { %>
+              <a 
+                href="/trips/<%= trip._id %>/matches" 
+                class="flex items-center gap-2 px-4 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-all w-full"
+              >
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                <span>Find More Buddies</span>
+              </a>
+              <button class="flex items-center gap-2 px-4 py-3 bg-white border-2 border-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-all w-full">
+                <i data-lucide="edit" class="w-5 h-5"></i>
+                <span>Edit Trip Details</span>
+              </button>
+            <% } %>
+            <a 
+              href="/chats" 
+              class="flex items-center gap-2 px-4 py-3 bg-white border-2 border-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-all w-full"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Group Chat</span>
+            </a>
+            <button class="flex items-center gap-2 px-4 py-3 bg-white border-2 border-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-all w-full">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+              <span>Share Trip</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trip Creator Info -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Trip Organizer</h3>
+          
+          <div class="flex items-center gap-4">
+            <img 
+              src="<%= trip.creator.profilePic || 'https://placehold.co/200x200/EFEFEF/333?text=User' %>" 
+              alt="<%= trip.creator.username %>"
+              class="w-16 h-16 rounded-full object-cover border-2 border-gray-200"
+            >
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-900"><%= trip.creator.username %></h4>
+              <p class="text-sm text-gray-600">
+                <%= trip.creator.location || 'Location not set' %>
+              </p>
+              <a 
+                href="/auth/profile/<%= trip.creator._id %>" 
+                class="text-sm text-indigo-600 hover:text-indigo-700 font-medium"
+              >
+                View Profile →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../includes/footer') %>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

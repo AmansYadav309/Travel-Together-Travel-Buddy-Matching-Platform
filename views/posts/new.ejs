@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="/css/feeds_new.css">
+</head>
+<body>
+    <div class="form-container">
+  <div class="form-card">
+      <h1 class="form-title">Share Your Experience</h1>
+      <p class="form-subtitle">Let the community know what's on your mind. Share a travel story, a great deal, or a safety warning.</p>
+      
+      <!-- The form submits a POST request to /feeds -->
+      <form action="/feeds" method="POST" enctype="multipart/form-data">
+          
+          <!-- Content Field -->
+          <div class="form-group">
+              <label for="content">Your Message</label>
+              <textarea 
+                  id="content" 
+                  name="post[content]" 
+                  rows="6" 
+                  placeholder="e.g., I just found a hidden waterfall near..." 
+                  required
+              ></textarea>
+          </div>
+          
+          <!-- Category Field -->
+          <div class="form-group">
+              <label for="category">Choose a Category</label>
+              <select id="category" name="post[category]" required>
+                  <option value="Story" selected>Story</option>
+                  <option value="Deal">Travel Deal</option>
+                  <option value="Warning">Safety Warning</option>
+                  <option value="Question">Question</option>
+              </select>
+          </div>
+
+          <!-- Post Type Field (Layer 2: Dynamic Status) -->
+          <div class="form-group">
+              <label for="postType">What I Need Right Now 👉</label>
+              <select id="postType" name="post[postType]" required>
+                  <option value="General Story" selected>General Story (Just sharing)</option>
+                  <option value="Utility Partner">Utility Partner (Split taxi, tickets, etc.)</option>
+                  <option value="Social Grazer">Social Grazer (Looking for meal/hangout buddy)</option>
+                  <option value="Activity Buddy">Activity Buddy (Need partner for hiking, museum, etc.)</option>
+                  <option value="Local Intel">Local Intel (Asking for advice)</option>
+                  <option value="Safety Check">Safety Check (Looking for safety partner/warnings)</option>
+                  <option value="Accommodation Share">Accommodation Share (Split room costs)</option>
+                  <option value="Travel Companion">Travel Companion (Looking for longer-term buddy)</option>
+              </select>
+              <small style="color: #666; display: block; margin-top: 5px;">This helps others understand what kind of connection you're looking for right now.</small>
+          </div>
+
+          <!-- Image Upload Field (Optional) -->
+          <div class="form-group">
+              <label for="image">Upload Image</label>
+              <input 
+                  type="file" 
+                  id="image" 
+                  name="imageUrl"
+              >
+          </div>
+
+          <!-- Tags Field (Optional) -->
+          <div class="form-group">
+              <label for="tags">Tags (Optional, comma-separated)</label>
+              <input 
+                  type="text" 
+                  id="tags" 
+                  name="post[tags]" 
+                  placeholder="e.g., safety, budget, solo travel"
+              >
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-group">
+              <button type="submit" class="submit-btn">Create Post</button>
+          </div>
+      </form>
+  </div>
+</div>
+
+</body>
+</html>

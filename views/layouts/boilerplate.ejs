@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Together</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="/css/nav_foot.css">
+
+    <link rel="stylesheet" href="/css/feed.css">
+    <link rel="stylesheet" href="/css/verification.css">
+</head>
+<body>
+    <% if (typeof show_nav_Footer === 'undefined' || show_nav_Footer) { %>
+        <%- include('../includes/navBar') %>
+    <% } %>
+
+    <%- body %> <% if (typeof show_nav_Footer === 'undefined' || show_nav_Footer) { %>
+        <%- include('../includes/footer') %>
+    <% } %>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

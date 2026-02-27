@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to Travel Together</title>
+    <meta name="color-scheme" content="light only">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="antialiased text-slate-800 bg-white selection:bg-indigo-200/50 selection:text-slate-900" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'">
+    
+    <!-- Include Navigation if needed -->
+    <% if (show_nav_Footer) { %>
+        <%- include('./includes/navbar') %>
+    <% } %>
+
+    <!-- Background Decoration -->
+    <div class="pointer-events-none fixed inset-0 z-0">
+        <div class="absolute -top-24 -left-20 h-80 w-80 rounded-full blur-3xl opacity-30" style="background: radial-gradient(600px 160px at 30% 30%, rgba(99,102,241,0.35), transparent 60%), radial-gradient(300px 200px at 70% 60%, rgba(56,189,248,0.25), transparent 65%)"></div>
+        <div class="absolute -bottom-24 -right-20 h-80 w-80 rounded-full blur-3xl opacity-20" style="background: radial-gradient(500px 200px at 70% 70%, rgba(168,85,247,0.35), transparent 60%), radial-gradient(300px 200px at 30% 40%, rgba(59,130,246,0.25), transparent 65%)"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-12 mt-12 sm:mt-20 lg:mt-24">
+        <div class="max-w-2xl mx-auto text-center">
+            <!-- Welcome Header -->
+            <div class="mb-8">
+                <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 mb-6">
+                    <i data-lucide="heart" class="h-10 w-10 text-white" stroke-width="1.5"></i>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mb-4">
+                    Welcome to Travel Together!
+                </h1>
+                <p class="text-xl text-slate-600 mb-2">
+                    Hi <%= user.username %>! 👋
+                </p>
+                <p class="text-lg text-slate-600">
+                    You're now part of a community of amazing travelers. Let's get your profile set up to find your perfect travel buddies!
+                </p>
+            </div>
+
+            <!-- Trust Score Preview -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-slate-900">Your Trust Score</h3>
+                    <span class="text-2xl font-bold text-indigo-600"><%= trustScore %>%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3 mb-4">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full transition-all duration-1000" style="width: <%= trustScore || 0 %>%"></div>
+                </div>
+                <p class="text-sm text-slate-600">
+                    Complete your profile to increase your trust score and get better matches!
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="/auth/profile/edit" class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-white font-medium shadow-sm hover:from-indigo-500 hover:to-purple-500 transition-all">
+                    <i data-lucide="edit" class="mr-2 h-5 w-5" stroke-width="1.5"></i>
+                    Complete Profile
+                </a>
+                <a href="/home" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-6 py-3 text-slate-900 font-medium hover:bg-slate-50 transition-all">
+                    <i data-lucide="home" class="mr-2 h-5 w-5" stroke-width="1.5"></i>
+                    Explore Platform
+                </a>
+            </div>
+
+            <!-- Features Preview -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div class="p-4">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-100 mb-3">
+                        <i data-lucide="users" class="h-6 w-6 text-indigo-600" stroke-width="1.5"></i>
+                    </div>
+                    <h4 class="font-medium text-slate-900 mb-1">Find Buddies</h4>
+                    <p class="text-sm text-slate-600">Connect with like-minded travelers</p>
+                </div>
+                <div class="p-4">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 mb-3">
+                        <i data-lucide="message-circle" class="h-6 w-6 text-purple-600" stroke-width="1.5"></i>
+                    </div>
+                    <h4 class="font-medium text-slate-900 mb-1">Chat Securely</h4>
+                    <p class="text-sm text-slate-600">Encrypted messaging with matches</p>
+                </div>
+                <div class="p-4">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 mb-3">
+                        <i data-lucide="map-pin" class="h-6 w-6 text-green-600" stroke-width="1.5"></i>
+                    </div>
+                    <h4 class="font-medium text-slate-900 mb-1">Share Adventures</h4>
+                    <p class="text-sm text-slate-600">Post and discover travel experiences</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Include Profile Completion Popup -->
+    <%- include('./includes/profile-completion-popup') %>
+
+    <!-- Include Footer if needed -->
+    <% if (show_nav_Footer) { %>
+        <%- include('./includes/footer') %>
+    <% } %>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Page data from server
+        const pageData = {
+            trustScore: <%= trustScore || 0 %>,
+            profileCompletion: <%= profileCompletion || 0 %>,
+            showPopup: <%= showPopup ? 'true' : 'false' %>,
+            missingFields: <%- JSON.stringify(missingFields || []) %>
+        };
+
+        // Show profile completion popup after page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Only show popup if user's trust score is low
+            const popupShown = sessionStorage.getItem('profilePopupShown');
+            
+            if (pageData.showPopup && pageData.trustScore < 60 && !popupShown) {
+                setTimeout(function() {
+                    if (typeof window.showProfileCompletionPopup === 'function') {
+                        window.showProfileCompletionPopup({
+                            trustScore: pageData.trustScore,
+                            profileCompletionPercentage: pageData.profileCompletion,
+                            missingFields: pageData.missingFields
+                        });
+                    }
+                }, 1500); // Show popup after 1.5 seconds
+            }
+        });
+
+        // Animate trust score bar on page load
+        window.addEventListener('load', function() {
+            const trustScoreBar = document.querySelector('.bg-gradient-to-r.from-indigo-500.to-purple-600');
+            if (trustScoreBar) {
+                trustScoreBar.style.width = '0%';
+                setTimeout(function() {
+                    trustScoreBar.style.width = pageData.trustScore + '%';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

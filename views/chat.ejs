@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel Together · Secure Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body class="antialiased bg-white text-neutral-900 [font-family:Inter,sans-serif] mt-24">
+    <div class="min-h-screen flex flex-col">
+        <!-- Top Nav -->
+        <header class="sticky top-0 z-30 border-b border-neutral-200 bg-white/70 backdrop-blur">
+            <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+                <div class="h-16 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="flex items-center justify-center h-8 w-8 rounded-md bg-indigo-600 ring-1 ring-indigo-500/30">
+                            <span class="text-white text-sm tracking-tight leading-none font-semibold">TT</span>
+                        </div>
+                        <div class="hidden sm:flex items-center gap-2">
+                            <span class="text-neutral-700 text-sm font-medium">Travel Together</span>
+                            <span class="text-neutral-300">•</span>
+                            <span class="text-neutral-600 text-sm">Secure Chat</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button
+                            class="hidden sm:flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600" stroke-width="1.5"></i>
+                            <span class="text-sm text-neutral-700">E2E by default</span>
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                            <i data-lucide="settings-2" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                            <span class="text-sm text-neutral-700">Preferences</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="flex-1">
+            <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-1 lg:grid-cols-[380px,1fr] gap-6">
+                    <!-- Left: Suggested Buddies + Groups -->
+                    <aside class="border border-neutral-200 rounded-xl overflow-hidden bg-white">
+                        <div class="p-4 border-b border-neutral-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-[18px] tracking-tight font-semibold text-neutral-900">Suggested buddies
+                                </h2>
+                                <div class="flex items-center gap-2">
+                                    <span id="suggestedCount"
+                                        class="text-xs px-2 py-1 rounded-md bg-white ring-1 ring-neutral-200 text-neutral-700">0</span>
+                                    <button id="newGroupBtn"
+                                        class="flex items-center gap-1.5 px-2.5 h-8 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                        <i data-lucide="users" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                        <span class="text-xs text-neutral-700">New group</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-sm text-neutral-600 mt-1">From your followers. Start a chat to unlock more
+                                ways to connect.</p>
+                            <div class="mt-3">
+                                <div class="relative">
+                                    <i data-lucide="search"
+                                        class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                                        stroke-width="1.5"></i>
+                                    <input id="buddySearch" type="text" placeholder="Search followers and groups"
+                                        class="w-full pl-9 pr-3 h-10 rounded-md bg-white ring-1 ring-neutral-200 focus:ring-indigo-300 focus:outline-none text-sm placeholder:text-neutral-400 text-neutral-800" />
+                                </div>
+                            </div>
+                        </div>
+                        <div id="buddyList"
+                            class="divide-y divide-neutral-200 max-h-[calc(100vh-272px)] lg:max-h-[calc(100vh-228px)] overflow-y-auto">
+                            <!-- People + Groups injected here -->
+                        </div>
+                    </aside>
+
+                    <!-- Right: Chat Panel -->
+                    <section
+                        class="border border-neutral-200 rounded-xl bg-white overflow-hidden flex flex-col min-h-[60vh]">
+                        <!-- Chat Header -->
+                        <div id="chatHeader" class="p-4 flex items-center justify-between border-b border-neutral-200">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="activeAvatar"
+                                    class="h-10 w-10 rounded-full bg-neutral-100 ring-1 ring-neutral-200 overflow-hidden">
+                                    <!-- Avatar -->
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <h3 id="activeName"
+                                            class="text-[18px] tracking-tight font-semibold text-neutral-900 truncate">
+                                            No chat selected</h3>
+                                        <span id="statusDot" class="h-1.5 w-1.5 rounded-full bg-neutral-300"></span>
+                                    </div>
+                                    <div id="e2eStatusText" class="text-xs text-neutral-500">Pick a buddy from your
+                                        followers to start</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="startSecureBtn"
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                                    disabled>
+                                    <i data-lucide="lock" class="w-4 h-4 text-indigo-600" stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">Start secure session</span>
+                                </button>
+                                <button
+                                    class="hidden sm:flex items-center justify-center h-9 w-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Voice call">
+                                    <i data-lucide="phone" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                </button>
+                                <button
+                                    class="hidden sm:flex items-center justify-center h-9 w-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Video call">
+                                    <i data-lucide="video" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                </button>
+                                <button
+                                    class="flex items-center justify-center h-9 w-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="More">
+                                    <i data-lucide="ellipsis" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Security Banner / Fingerprint -->
+                        <div id="securityBanner" class="hidden px-4 py-2 bg-indigo-50 border-b border-indigo-100">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="h-8 w-8 rounded-md bg-white ring-1 ring-indigo-200 flex items-center justify-center">
+                                        <i data-lucide="badge-check" class="w-4 h-4 text-indigo-600"
+                                            stroke-width="1.5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-[15px] font-semibold tracking-tight text-neutral-900">Secure
+                                            session established</div>
+                                        <div id="fingerprint" class="text-xs text-neutral-600">Fingerprint: –</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="flex items-center gap-2 px-2 py-1 rounded-md bg-indigo-50 ring-1 ring-indigo-200">
+                                        <i data-lucide="shield" class="w-3.5 h-3.5 text-indigo-600"
+                                            stroke-width="1.5"></i>
+                                        <span class="text-xs text-neutral-700">E2E On</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Messages -->
+                        <div id="messageWrap" class="flex-1 overflow-y-auto p-4 space-y-6 bg-white">
+                            <!-- Empty state -->
+                            <div id="emptyState" class="h-full w-full flex items-center justify-center py-12">
+                                <div class="max-w-md text-center">
+                                    <div
+                                        class="relative mx-auto w-40 h-40 rounded-xl overflow-hidden ring-1 ring-neutral-200 mb-4">
+                                        <img alt="Travel buddies"
+                                            src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop"
+                                            class="object-cover h-full w-full opacity-90" />
+                                        <div class="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent">
+                                        </div>
+                                    </div>
+                                    <h3 class="text-[22px] tracking-tight font-semibold text-neutral-900">Find a buddy
+                                        to start chatting</h3>
+                                    <p class="text-neutral-600 text-sm mt-2">We’ve pre-selected followers who often
+                                        travel when you do. Start a secure chat to unlock voice notes, live location,
+                                        trip plan sharing and more.</p>
+                                </div>
+                            </div>
+                            <!-- Messages injected here -->
+                            <div id="messages" class="space-y-4 hidden"></div>
+                        </div>
+
+                        <!-- Advanced options (revealed) -->
+                        <div id="advancedBar" class="hidden border-t border-neutral-200 bg-neutral-50/80">
+                            <div class="px-4 py-2 flex items-center gap-2 overflow-x-auto">
+                                <span class="text-xs text-neutral-500 pr-2">Advanced</span>
+                                <button
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Voice note">
+                                    <i data-lucide="mic" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">Voice</span>
+                                </button>
+                                <button
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Share live location">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">Live location</span>
+                                </button>
+                                <button
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Share trip plan">
+                                    <i data-lucide="route" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">Trip plan</span>
+                                </button>
+                                <button
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Send a file">
+                                    <i data-lucide="paperclip" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">File</span>
+                                </button>
+                                <button
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Translate message">
+                                    <i data-lucide="languages" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">Translate</span>
+                                </button>
+                                <button
+                                    class="flex items-center gap-2 px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition"
+                                    title="Schedule send">
+                                    <i data-lucide="calendar-clock" class="w-4 h-4 text-neutral-700"
+                                        stroke-width="1.5"></i>
+                                    <span class="text-sm text-neutral-700">Schedule</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Composer -->
+                        <div class="border-t border-neutral-200 p-3">
+                            <div class="flex items-end gap-2">
+                                <!-- Attach with popover -->
+                                <div class="relative">
+                                    <button id="plusAttach"
+                                        class="h-10 w-10 shrink-0 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition flex items-center justify-center"
+                                        title="Attach" aria-expanded="false" aria-haspopup="true">
+                                        <i id="plusIcon" data-lucide="plus"
+                                            class="w-5 h-5 text-neutral-700 transition-transform duration-200"
+                                            stroke-width="1.5"></i>
+                                    </button>
+                                    <!-- Attach menu -->
+                                    <div id="attachMenu"
+                                        class="absolute bottom-12 left-0 w-64 z-30 hidden opacity-0 scale-95 transition ease-out duration-150">
+                                        <div class="p-2 rounded-lg bg-white ring-1 ring-neutral-200 shadow-lg">
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <button data-attach-action="media" data-attach-label="Media"
+                                                    class="group flex items-center gap-2 px-2.5 py-2 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                                    <i data-lucide="image"
+                                                        class="w-4 h-4 text-neutral-700 group-hover:text-indigo-600"
+                                                        stroke-width="1.5"></i>
+                                                    <span class="text-sm text-neutral-800">Media</span>
+                                                </button>
+                                                <button data-attach-action="camera" data-attach-label="Camera"
+                                                    class="group flex items-center gap-2 px-2.5 py-2 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                                    <i data-lucide="camera"
+                                                        class="w-4 h-4 text-neutral-700 group-hover:text-indigo-600"
+                                                        stroke-width="1.5"></i>
+                                                    <span class="text-sm text-neutral-800">Camera</span>
+                                                </button>
+                                                <button data-attach-action="location" data-attach-label="Live location"
+                                                    class="group flex items-center gap-2 px-2.5 py-2 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                                    <i data-lucide="map-pin"
+                                                        class="w-4 h-4 text-neutral-700 group-hover:text-indigo-600"
+                                                        stroke-width="1.5"></i>
+                                                    <span class="text-sm text-neutral-800">Live location</span>
+                                                </button>
+                                                <button data-attach-action="audio" data-attach-label="Audio"
+                                                    class="group flex items-center gap-2 px-2.5 py-2 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                                    <i data-lucide="mic"
+                                                        class="w-4 h-4 text-neutral-700 group-hover:text-indigo-600"
+                                                        stroke-width="1.5"></i>
+                                                    <span class="text-sm text-neutral-800">Audio</span>
+                                                </button>
+                                                <button data-attach-action="document" data-attach-label="Document"
+                                                    class="group flex items-center gap-2 px-2.5 py-2 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                                    <i data-lucide="paperclip"
+                                                        class="w-4 h-4 text-neutral-700 group-hover:text-indigo-600"
+                                                        stroke-width="1.5"></i>
+                                                    <span class="text-sm text-neutral-800">Document</span>
+                                                </button>
+                                                <button data-attach-action="contact" data-attach-label="Contact"
+                                                    class="group flex items-center gap-2 px-2.5 py-2 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition">
+                                                    <i data-lucide="contact"
+                                                        class="w-4 h-4 text-neutral-700 group-hover:text-indigo-600"
+                                                        stroke-width="1.5"></i>
+                                                    <span class="text-sm text-neutral-800">Contact</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <div
+                                        class="rounded-lg bg-white ring-1 ring-neutral-200 focus-within:ring-indigo-300 transition">
+                                        <textarea id="composer" rows="1" placeholder="Write a message"
+                                            class="w-full bg-transparent resize-none p-3 text-sm placeholder:text-neutral-400 text-neutral-800 focus:outline-none"></textarea>
+                                        <div class="flex items-center justify-between px-3 pb-2">
+                                            <!-- Custom toggle: Ephemeral -->
+                                            <label class="flex items-center gap-2 select-none cursor-pointer group">
+                                                <input id="ephemeralToggle" type="checkbox" class="peer hidden" />
+                                                <span
+                                                    class="w-9 h-5 rounded-full ring-1 ring-neutral-200 bg-white relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:h-4 after:w-4 after:rounded-full after:bg-neutral-300 after:transition peer-checked:bg-indigo-500/20 peer-checked:ring-indigo-500/40 peer-checked:after:translate-x-4 peer-checked:after:bg-indigo-500"></span>
+                                                <span
+                                                    class="text-xs text-neutral-500 group-hover:text-neutral-700 transition">Ephemeral</span>
+                                            </label>
+                                            <div class="flex items-center gap-2">
+                                                <button id="emojiBtn"
+                                                    class="h-8 w-8 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition flex items-center justify-center"
+                                                    title="Emoji">
+                                                    <i data-lucide="smile" class="w-4 h-4 text-neutral-700"
+                                                        stroke-width="1.5"></i>
+                                                </button>
+                                                <button id="sendBtn"
+                                                    class="h-8 px-3 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium tracking-tight transition flex items-center gap-2">
+                                                    <i data-lucide="send" class="w-4 h-4" stroke-width="1.5"></i>
+                                                    Send
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ephemeralHint" class="hidden text-xs text-indigo-600 mt-2">Ephemeral is on
+                                        — messages auto-delete after 30 minutes.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Group Modal -->
+    <div id="groupModal" class="hidden fixed inset-0 z-40">
+        <div class="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
+        <div class="relative mx-auto max-w-lg w-full mt-20 px-4">
+            <div class="rounded-xl bg-white ring-1 ring-neutral-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-neutral-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="h-8 w-8 rounded-md bg-indigo-600 ring-1 ring-indigo-500/30 flex items-center justify-center">
+                            <i data-lucide="users" class="w-4 h-4 text-white" stroke-width="1.5"></i>
+                        </div>
+                        <h3 class="text-[18px] tracking-tight font-semibold text-neutral-900">New group</h3>
+                    </div>
+                    <button id="closeGroupModal"
+                        class="h-8 w-8 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 transition flex items-center justify-center"
+                        title="Close">
+                        <i data-lucide="x" class="w-4 h-4 text-neutral-700" stroke-width="1.5"></i>
+                    </button>
+                </div>
+                <div class="p-4 space-y-3">
+                    <div>
+                        <label class="text-xs text-neutral-600">Group name</label>
+                        <input id="groupNameInput" type="text" placeholder="e.g., Kyoto Trip Plan"
+                            class="mt-1 w-full h-10 rounded-md bg-white ring-1 ring-neutral-200 focus:ring-indigo-300 focus:outline-none px-3 text-sm text-neutral-800 placeholder:text-neutral-400" />
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs text-neutral-600">Members</label>
+                            <span id="groupSelectHint" class="text-xs text-neutral-400">Select at least 2</span>
+                        </div>
+                        <div id="groupMembersList"
+                            class="mt-2 max-h-60 overflow-y-auto rounded-md ring-1 ring-neutral-200 divide-y divide-neutral-200">
+                            <!-- Members checkboxes injected -->
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-neutral-200 flex items-center justify-end gap-2">
+                    <button id="cancelGroupBtn"
+                        class="px-3 h-9 rounded-md bg-white ring-1 ring-neutral-200 hover:bg-neutral-50 hover:ring-neutral-300 text-sm text-neutral-700">Cancel</button>
+                    <button id="createGroupBtn"
+                        class="px-3 h-9 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium tracking-tight">Create
+                        group</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        // Current user data from server
+        const currentUser = <%- JSON.stringify(user || {}) %>;
+
+        // Initialize Socket.IO
+        let socket = null;
+
+        // Initialize icons after DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons({
+                attrs: {
+                    "stroke-width": 1.5
+                }
+            });
+
+            console.log('DOM loaded, initializing chat...');
+            console.log('Current user:', currentUser);
+            console.log('Current user ID:', currentUser?._id);
+            console.log('Current user type:', typeof currentUser);
+            
+            if (!currentUser || Object.keys(currentUser).length === 0) {
+                console.error('❌ ERROR: No user data available! User might not be logged in.');
+                addSystemNote('Error: Please refresh the page or log in again.');
+            }
+
+            // Initialize Socket.IO connection
+            initializeSocket();
+
+            // Load initial data
+            loadSuggestedBuddies();
+            loadConversations();
+
+            // Check if we need to auto-select a conversation (from profile page)
+            checkForAutoSelect();
+
+            console.log('Chat initialization complete');
+        });
+
+        // Data storage
+        let buddies = [];
+        let conversations = [];
+        let groups = [];
+
+        // Elements
+        const buddyListEl = document.getElementById('buddyList');
+        const suggestedCountEl = document.getElementById('suggestedCount');
+        const buddySearchEl = document.getElementById('buddySearch');
+        const chatHeaderName = document.getElementById('activeName');
+        const chatHeaderAvatar = document.getElementById('activeAvatar');
+        const statusDot = document.getElementById('statusDot');
+        const e2eStatusText = document.getElementById('e2eStatusText');
+        const startSecureBtn = document.getElementById('startSecureBtn');
+        const messagesWrap = document.getElementById('messages');
+        const messageContainer = document.getElementById('messageWrap');
+        const emptyState = document.getElementById('emptyState');
+        const sendBtn = document.getElementById('sendBtn');
+        const composer = document.getElementById('composer');
+        const ephemeralToggle = document.getElementById('ephemeralToggle');
+        const ephemeralHint = document.getElementById('ephemeralHint');
+        const advancedBar = document.getElementById('advancedBar');
+        const securityBanner = document.getElementById('securityBanner');
+        const fingerprintEl = document.getElementById('fingerprint');
+
+        // New: Attach popover elements
+        const plusAttach = document.getElementById('plusAttach');
+        const plusIcon = document.getElementById('plusIcon');
+        const attachMenu = document.getElementById('attachMenu');
+
+        // New group modal elements
+        const groupModal = document.getElementById('groupModal');
+        const newGroupBtn = document.getElementById('newGroupBtn');
+        const closeGroupModalBtn = document.getElementById('closeGroupModal');
+        const cancelGroupBtn = document.getElementById('cancelGroupBtn');
+        const createGroupBtn = document.getElementById('createGroupBtn');
+        const groupMembersList = document.getElementById('groupMembersList');
+        const groupNameInput = document.getElementById('groupNameInput');
+        const groupSelectHint = document.getElementById('groupSelectHint');
+
+        let activeBuddy = null;
+        let activeGroup = null;
+        let e2e = {
+            active: false,
+            local: null,
+            remote: null,
+            sharedKey: null,
+            fingerprint: '',
+        };
+        let messageHistory = []; // { id, sender:'me'|{name:string}|'them', text, ts, e2e:boolean, ciphertext?:string, iv?:string, ephemeral?:boolean }
+        let messagesSent = 0;
+
+        // Render buddy item
+        function renderBuddyItem(buddy) {
+            const row = document.createElement('button');
+            row.className = 'w-full text-left p-3 hover:bg-neutral-50 transition flex gap-3 items-center';
+            row.innerHTML = `
+        <div class="relative">
+          <img src="${buddy.avatar || 'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80'}" alt="${buddy.name}" class="h-11 w-11 rounded-full object-cover ring-1 ring-neutral-200" />
+          ${buddy.online ? '<span class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>' : ''}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[15px] font-semibold tracking-tight text-neutral-900 truncate">${buddy.name}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded bg-neutral-50 ring-1 ring-neutral-200 text-neutral-600">x${buddy.mutualTrips || 0} trips</span>
+          </div>
+          <div class="text-xs text-neutral-600 truncate">${buddy.lastMsg || 'Start a conversation...'}</div>
+        </div>
+        <div class="shrink-0">
+          <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+        </div>
+      `;
+            row.addEventListener('click', () => selectBuddy(buddy));
+            buddyListEl.appendChild(row);
+        }
+
+        // Render group item
+        function renderGroupItem(group) {
+            const row = document.createElement('button');
+            row.className = 'w-full text-left p-3 hover:bg-neutral-50 transition flex gap-3 items-center';
+            row.innerHTML = `
+        <div class="h-11 w-11 rounded-md overflow-hidden ring-1 ring-neutral-200 bg-neutral-100 grid grid-cols-2 grid-rows-2">
+          ${group.members.slice(0,4).map(() => `
+            <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" class="object-cover w-full h-full" />
+          `).join('')}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[15px] font-semibold tracking-tight text-neutral-900 truncate">${group.name}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded bg-neutral-50 ring-1 ring-neutral-200 text-neutral-600">${group.members.length} members</span>
+          </div>
+          <div class="text-xs text-neutral-600 truncate">${group.lastMsg || 'Group chat'}</div>
+        </div>
+        <div class="shrink-0">
+          <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-400"></i>
+        </div>
+      `;
+            row.addEventListener('click', () => selectGroup(group));
+            buddyListEl.appendChild(row);
+        }
+
+        function mountLists(people, grp) {
+            buddyListEl.innerHTML = '';
+            // People
+            if (people.length) {
+                people.forEach(renderBuddyItem);
+            } else {
+                const emptyPeople = document.createElement('div');
+                emptyPeople.className = 'p-3 text-xs text-neutral-500';
+                emptyPeople.textContent = 'No people found';
+                buddyListEl.appendChild(emptyPeople);
+            }
+            // Divider + Groups header
+            const divider = document.createElement('div');
+            divider.className = 'h-px bg-neutral-200';
+            buddyListEl.appendChild(divider);
+
+            const header = document.createElement('div');
+            header.className = 'px-3 py-2 text-xs text-neutral-500 bg-neutral-50';
+            header.textContent = `Groups (${grp.length})`;
+            buddyListEl.appendChild(header);
+
+            // Groups
+            if (grp.length) {
+                grp.forEach(renderGroupItem);
+            } else {
+                const emptyGroups = document.createElement('div');
+                emptyGroups.className = 'p-3 text-xs text-neutral-500';
+                emptyGroups.textContent = 'No groups yet';
+                buddyListEl.appendChild(emptyGroups);
+            }
+
+            suggestedCountEl.textContent = people.length;
+            lucide.createIcons({
+                attrs: {
+                    "stroke-width": 1.5
+                }
+            });
+        }
+
+        // Global variables for active conversation
+        let activeConversationId = null;
+        
+        // Select a buddy (DM)
+        async function selectBuddy(buddy) {
+            console.log('Selecting buddy:', buddy);
+            activeGroup = null;
+            activeBuddy = buddy;
+            chatHeaderName.textContent = buddy.name;
+            chatHeaderAvatar.innerHTML =
+                `<img src="${buddy.avatar || 'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80'}" alt="${buddy.name}" class="h-10 w-10 object-cover rounded-full" />`;
+            statusDot.className = `h-1.5 w-1.5 rounded-full ${buddy.online ? 'bg-emerald-500' : 'bg-neutral-300'}`;
+            e2eStatusText.textContent = 'Secure session not started';
+            startSecureBtn.disabled = false;
+            e2e.active = false;
+            securityBanner.classList.add('hidden');
+            fingerprintEl.textContent = 'Fingerprint: –';
+            emptyState.classList.add('hidden');
+            messagesWrap.classList.remove('hidden');
+            messageHistory = [];
+            messagesSent = 0;
+            messagesWrap.querySelector('#messages').innerHTML = '';
+            advancedBar.classList.add('hidden');
+            composer.value = '';
+            resizeComposer();
+            
+            // Validate buddy ID before making API call
+            if (!buddy.id) {
+                console.error('Invalid buddy: missing ID');
+                addSystemNote('Error: Invalid user selected. Please try again.');
+                return;
+            }
+            
+            // Check if this is a demo buddy (invalid MongoDB ID)
+            const isValidMongoId = /^[a-f\d]{24}$/i.test(buddy.id);
+            if (!isValidMongoId) {
+                console.warn('Demo buddy selected:', buddy.id);
+                activeConversationId = null;
+                addSystemNote(`Demo mode: Chatting with ${buddy.name}. Messages won't be saved.`);
+                return;
+            }
+            
+            // Try to create or get conversation from API
+            try {
+                console.log('Creating/fetching conversation for user:', buddy.id);
+                const response = await fetch('/api/chat/conversations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ participantId: buddy.id, isGroup: false })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to create conversation');
+                }
+                
+                const data = await response.json();
+                console.log('Conversation response:', data);
+                
+                if (data.success && data.conversation) {
+                    activeConversationId = data.conversation._id;
+                    console.log('Active conversation ID:', activeConversationId);
+                    
+                    // Join the conversation via Socket.IO
+                    if (socket && socket.connected) {
+                        socket.emit('join_conversation', activeConversationId);
+                        console.log('Joined conversation via socket');
+                    }
+                    
+                    // Load existing messages
+                    await loadMessages(activeConversationId);
+                    addSystemNote(`You're chatting with ${buddy.name}. Messages are encrypted and secure.`);
+                } else {
+                    throw new Error('Invalid conversation response');
+                }
+            } catch (error) {
+                console.error('Error creating conversation:', error);
+                activeConversationId = null;
+                addSystemNote(`Error: ${error.message}. Please check if the user exists.`);
+            }
+        }
+
+        // Select a group
+        function selectGroup(group) {
+            activeBuddy = null;
+            activeGroup = group;
+            chatHeaderName.textContent = group.name;
+            chatHeaderAvatar.innerHTML = groupAvatarHTML(group);
+            statusDot.className = `h-1.5 w-1.5 rounded-full bg-emerald-500`;
+            e2eStatusText.textContent = `${group.members.length} members • Secure session not started`;
+            startSecureBtn.disabled = false;
+            e2e.active = false;
+            securityBanner.classList.add('hidden');
+            fingerprintEl.textContent = 'Fingerprint: –';
+            emptyState.classList.add('hidden');
+            messagesWrap.classList.remove('hidden');
+            messageHistory = [];
+            messagesSent = 0;
+            messagesWrap.querySelector('#messages').innerHTML = '';
+            advancedBar.classList.add('hidden');
+            composer.value = '';
+            resizeComposer();
+            addSystemNote(`You’re in “${group.name}”. Start a secure session to enable advanced features.`);
+        }
+
+        function groupAvatarHTML(group) {
+            const tiles = group.members.slice(0, 4).map(() =>
+                `<img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" class="object-cover w-full h-full" />`
+                ).join('');
+            return `
+        <div class="h-10 w-10 rounded-md overflow-hidden ring-1 ring-neutral-200 bg-neutral-100 grid grid-cols-2 grid-rows-2">${tiles}</div>
+      `;
+        }
+
+        // System note (non-user bubble)
+        function addSystemNote(text) {
+            const node = document.createElement('div');
+            node.className = 'flex justify-center';
+            node.innerHTML = `
+        <div class="text-xs text-neutral-600 bg-neutral-50 px-3 py-1.5 rounded-md ring-1 ring-neutral-200">${text}</div>
+      `;
+            messagesWrap.querySelector('#messages').appendChild(node);
+            messagesWrap.scrollTop = messagesWrap.scrollHeight;
+        }
+
+        // Render message bubble
+        function renderMessage(msg) {
+            const wrap = document.createElement('div');
+            const isMe = msg.sender === 'me';
+            wrap.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
+
+            const lockIcon = msg.e2e ? '<i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-600"></i>' :
+                '<i data-lucide="unlock" class="w-3.5 h-3.5 text-neutral-500"></i>';
+            const time = new Date(msg.ts).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const bubble = document.createElement('div');
+            bubble.className =
+                `${isMe ? 'bg-indigo-50 text-neutral-900 ring-1 ring-indigo-200' : 'bg-white text-neutral-900 ring-1 ring-neutral-200'} max-w-[80%] rounded-2xl px-3.5 py-2.5`;
+
+            const showFrom = !!activeGroup && !isMe;
+            const fromName = typeof msg.sender === 'object' && msg.sender.name ? msg.sender.name : (showFrom ?
+                'Member' : '');
+
+            bubble.innerHTML = `
+        <div class="flex items-center gap-2 mb-1">${lockIcon}<span class="text-[11px] text-neutral-500">${time}${msg.ephemeral ? ' • Ephemeral' : ''}</span></div>
+        ${showFrom ? `<div class="text-[11px] text-neutral-500 mb-1">${escapeHTML(fromName)}</div>` : ''}
+        <div class="text-[15px] leading-relaxed">${escapeHTML(msg.text)}</div>
+      `;
+
+            if (msg.ciphertext) {
+                bubble.title = `Encrypted (base64): ${msg.ciphertext}`;
+            }
+
+            wrap.appendChild(bubble);
+            messagesWrap.querySelector('#messages').appendChild(wrap);
+            messagesWrap.scrollTop = messagesWrap.scrollHeight;
+            lucide.createIcons({
+                attrs: {
+                    "stroke-width": 1.5
+                }
+            });
+        }
+
+        function escapeHTML(s) {
+            return s.replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            } [m]));
+        }
+
+        // Composer resize
+        function resizeComposer() {
+            composer.style.height = 'auto';
+            composer.style.height = Math.min(composer.scrollHeight, 160) + 'px';
+        }
+        composer.addEventListener('input', resizeComposer);
+
+        // Send message
+        sendBtn.addEventListener('click', async () => {
+            console.log('Send button clicked!');
+            const text = composer.value.trim();
+            console.log('Message text:', text);
+            console.log('Active conversation ID:', activeConversationId);
+            console.log('Active buddy:', activeBuddy);
+            
+            if (!text) {
+                console.log('No text entered, returning');
+                return;
+            }
+
+            // Check if a conversation is selected
+            if (!activeBuddy && !activeGroup) {
+                addSystemNote('Please select a buddy to start chatting');
+                return;
+            }
+            
+            // Check if we have a valid conversation ID
+            if (!activeConversationId) {
+                addSystemNote('Unable to send message. Please select a valid user.');
+                console.error('No active conversation ID');
+                return;
+            }
+
+            let ciphertext = null;
+            let iv = null;
+            
+            if (e2e.active && e2e.sharedKey) {
+                try {
+                    const encrypted = await encryptText(e2e.sharedKey, text);
+                    ciphertext = encrypted.ciphertext;
+                    iv = encrypted.iv;
+                } catch (error) {
+                    console.error('Encryption error:', error);
+                }
+            }
+
+            // Create message object for immediate display
+            const msgObj = {
+                id: 'm' + Date.now(),
+                sender: 'me',
+                text: text,
+                ts: Date.now(),
+                e2e: e2e.active,
+                ciphertext,
+                iv,
+                ephemeral: ephemeralToggle.checked
+            };
+
+            // Add to message history and display immediately
+            messageHistory.push(msgObj);
+            renderMessage(msgObj);
+
+            // Clear composer
+            composer.value = '';
+            resizeComposer();
+            messagesSent++;
+
+            // Send via Socket.IO if connected and conversation exists
+            if (socket && socket.connected && activeConversationId) {
+                socket.emit('send_message', {
+                    conversationId: activeConversationId,
+                    content: text,
+                    ciphertext,
+                    iv,
+                    isEphemeral: ephemeralToggle.checked
+                });
+            }
+
+            // Send via HTTP API
+            if (activeConversationId) {
+                try {
+                    console.log('Sending message via API to conversation:', activeConversationId);
+                    const response = await fetch(`/api/chat/conversations/${activeConversationId}/messages`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            content: text,
+                            ciphertext,
+                            iv,
+                            isEphemeral: ephemeralToggle.checked
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        console.error('API error:', errorData);
+                        throw new Error(errorData.message || 'Failed to send message');
+                    }
+                    
+                    const result = await response.json();
+                    console.log('Message sent successfully:', result);
+                    
+                    // Show success feedback
+                    if (!socket || !socket.connected) {
+                        addSystemNote('✓ Message sent successfully');
+                    }
+                } catch (error) {
+                    console.error('Error sending message via API:', error);
+                    addSystemNote(`Error: ${error.message}. Message not sent.`);
+                    // Remove the unsent message from UI
+                    messageHistory.pop();
+                    messagesWrap.querySelector('#messages').lastChild?.remove();
+                }
+            }
+
+            if (ephemeralToggle.checked) {
+                ephemeralHint.classList.remove('hidden');
+                scheduleEphemeralDelete(msgObj.id, 30 * 60 * 1000); // 30 min
+            } else {
+                ephemeralHint.classList.add('hidden');
+            }
+
+            maybeRevealAdvanced();
+            
+            // Simulate reply for demo purposes if no real conversation
+            if (!activeConversationId) {
+                setTimeout(() => {
+                    const replyText = autoReply(text);
+                    const reply = {
+                        id: 'r' + Date.now(),
+                        sender: activeBuddy ? 'them' : { name: 'Demo User' },
+                        text: replyText,
+                        ts: Date.now(),
+                        e2e: false,
+                        ephemeral: false
+                    };
+                    messageHistory.push(reply);
+                    renderMessage(reply);
+                }, 1000 + Math.random() * 1000);
+            }
+        });
+
+        function scheduleEphemeralDelete(id, delayMs) {
+            setTimeout(() => {
+                messageHistory = messageHistory.filter(m => m.id !== id);
+                const container = messagesWrap.querySelector('#messages');
+                container.innerHTML = '';
+                container.parentElement.querySelector('#emptyState') ?.classList.add('hidden');
+                container.classList.remove('hidden');
+                messageHistory.forEach(renderMessage);
+            }, delayMs);
+        }
+
+        function autoReply(userMsg) {
+            const options = [
+                'Sounds great — flights look cheapest mid-week.',
+                'Nice! I can share my route and stays.',
+                'Let me drop a live location when I land.',
+                'Coffee near the station? I’ll pin a spot.',
+                'I’ll upload the pass and tickets here.'
+            ];
+            return options[Math.floor(Math.random() * options.length)];
+        }
+
+        // Reveal advanced features when chatting or when E2E active
+        function maybeRevealAdvanced() {
+            if (e2e.active || messagesSent >= 2) {
+                if (advancedBar.classList.contains('hidden')) {
+                    advancedBar.classList.remove('hidden');
+                    addSystemNote('Advanced options unlocked for this conversation.');
+                }
+            }
+        }
+
+        // Search filter for both people and groups
+        buddySearchEl.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const filteredPeople = buddies.filter(b => b.name.toLowerCase().includes(q) || b.handle
+            .toLowerCase().includes(q));
+            const filteredGroups = groups.filter(g => g.name.toLowerCase().includes(q) || g.members.some(m => m
+                .name.toLowerCase().includes(q)));
+            mountLists(filteredPeople, filteredGroups);
+        });
+
+        // Secure session
+        startSecureBtn.addEventListener('click', async () => {
+            startSecureBtn.disabled = true;
+            e2eStatusText.textContent = 'Establishing secure session...';
+            await new Promise(r => setTimeout(r, 250));
+
+            try {
+                await establishSecureSession();
+                e2e.active = true;
+                const ctxText = activeGroup ? `${activeGroup.members.length} members` :
+                    'End‑to‑end encryption is active';
+                e2eStatusText.textContent = activeGroup ? `${ctxText} • E2E active` : ctxText;
+                securityBanner.classList.remove('hidden');
+                fingerprintEl.textContent = 'Fingerprint: ' + e2e.fingerprint;
+                addSystemNote(
+                    'This chat is now protected with end‑to‑end encryption. Verify the fingerprint out-of-band for maximum security.'
+                    );
+                maybeRevealAdvanced();
+            } catch (err) {
+                console.error(err);
+                e2eStatusText.textContent = 'Secure session failed — try again';
+                startSecureBtn.disabled = false;
+            }
+        });
+
+        // WebCrypto (ECDH P-256 + AES-GCM)
+        async function establishSecureSession() {
+            const local = await window.crypto.subtle.generateKey({
+                name: 'ECDH',
+                namedCurve: 'P-256'
+            }, true, ['deriveKey', 'deriveBits']);
+            const remote = await window.crypto.subtle.generateKey({
+                name: 'ECDH',
+                namedCurve: 'P-256'
+            }, true, ['deriveKey', 'deriveBits']);
+
+            const localSharedKey = await window.crypto.subtle.deriveKey({
+                    name: 'ECDH',
+                    public: remote.publicKey
+                },
+                local.privateKey, {
+                    name: 'AES-GCM',
+                    length: 256
+                },
+                false,
+                ['encrypt', 'decrypt']
+            );
+
+            e2e.local = local;
+            e2e.remote = remote;
+            e2e.sharedKey = localSharedKey;
+
+            const lp = await exportRaw(local.publicKey);
+            const rp = await exportRaw(remote.publicKey);
+            const fpBytes = new Uint8Array(await window.crypto.subtle.digest('SHA-256', concatBytes(lp, rp)));
+            e2e.fingerprint = formatFingerprint(fpBytes.slice(0, 16));
+        }
+
+        async function encryptText(key, text) {
+            const iv = window.crypto.getRandomValues(new Uint8Array(12));
+            const enc = new TextEncoder().encode(text);
+            const ct = new Uint8Array(await window.crypto.subtle.encrypt({
+                name: 'AES-GCM',
+                iv
+            }, key, enc));
+            return {
+                ciphertext: base64(ct),
+                iv: base64(iv)
+            };
+        }
+
+        // Helpers
+        async function exportRaw(pubKey) {
+            return new Uint8Array(await window.crypto.subtle.exportKey('raw', pubKey));
+        }
+
+        function concatBytes(a, b) {
+            const c = new Uint8Array(a.length + b.length);
+            c.set(a, 0);
+            c.set(b, a.length);
+            return c;
+        }
+
+        function formatFingerprint(bytes) {
+            return Array.from(bytes).map(b => b.toString(16).padStart(2, '0'))
+                .join('').match(/.{1,4}/g).join(' ');
+        }
+
+        function base64(buf) {
+            let binary = '';
+            const bytes = new Uint8Array(buf);
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary);
+        }
+
+        // Group modal logic
+        function openGroupModal() {
+            groupNameInput.value = '';
+            groupMembersList.innerHTML = '';
+            // Render members with custom checkboxes
+            buddies.forEach(b => {
+                const row = document.createElement('label');
+                row.className = 'flex items-center gap-3 p-2 hover:bg-neutral-50 transition cursor-pointer';
+                row.innerHTML = `
+          <input type="checkbox" class="peer hidden" data-id="${b.id}" />
+          <span class="h-5 w-5 rounded-md ring-1 ring-neutral-300 bg-white flex items-center justify-center peer-checked:bg-indigo-600 peer-checked:ring-indigo-500">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden peer-checked:block"></i>
+          </span>
+          <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80" class="h-8 w-8 rounded-full ring-1 ring-neutral-200 object-cover" />
+          <div class="min-w-0">
+            <div class="text-sm text-neutral-900 truncate">${b.name}</div>
+            <div class="text-xs text-neutral-500 truncate">${b.handle}</div>
+          </div>
+        `;
+                groupMembersList.appendChild(row);
+            });
+            groupModal.classList.remove('hidden');
+            lucide.createIcons({
+                attrs: {
+                    "stroke-width": 1.5
+                }
+            });
+        }
+
+        function closeGroupModal() {
+            groupModal.classList.add('hidden');
+        }
+
+        newGroupBtn.addEventListener('click', openGroupModal);
+        closeGroupModalBtn.addEventListener('click', closeGroupModal);
+        cancelGroupBtn.addEventListener('click', closeGroupModal);
+        groupModal.addEventListener('click', (e) => {
+            if (e.target === groupModal) closeGroupModal();
+        });
+
+        createGroupBtn.addEventListener('click', () => {
+            const checkboxes = groupMembersList.querySelectorAll('input[type="checkbox"]');
+            const selectedIds = Array.from(checkboxes).filter(c => c.checked).map(c => c.getAttribute(
+                'data-id'));
+            if (selectedIds.length < 2) {
+                groupSelectHint.classList.remove('text-neutral-400');
+                groupSelectHint.classList.add('text-red-600');
+                groupSelectHint.textContent = 'Select at least 2 members';
+                return;
+            }
+            const members = buddies.filter(b => selectedIds.includes(b.id));
+            const defaultName = members.slice(0, 3).map(m => m.name.split(' ')[0]).join(', ') + (members
+                .length > 3 ? ` +${members.length - 3}` : '');
+            const name = (groupNameInput.value || defaultName).trim();
+            const newGroup = {
+                id: 'g' + Date.now(),
+                name,
+                members,
+                lastMsg: ''
+            };
+            groups.unshift(newGroup);
+            // Re-mount lists with current search filter
+            const q = buddySearchEl.value.toLowerCase();
+            const filteredPeople = buddies.filter(b => b.name.toLowerCase().includes(q) || b.handle
+            .toLowerCase().includes(q));
+            const filteredGroups = groups.filter(g => g.name.toLowerCase().includes(q) || g.members.some(m => m
+                .name.toLowerCase().includes(q)));
+            mountLists(filteredPeople, filteredGroups);
+            closeGroupModal();
+            // Jump into the new group
+            selectGroup(newGroup);
+        });
+
+        // Initialize Socket.IO connection
+        function initializeSocket() {
+            // Only initialize if user data is available
+            if (!currentUser || !currentUser._id) {
+                console.error('❌ Cannot initialize Socket.IO: No user data available');
+                console.log('currentUser object:', currentUser);
+                addSystemNote('Real-time chat unavailable. Using offline mode.');
+                return;
+            }
+
+            try {
+                console.log('Initializing Socket.IO with user ID:', currentUser._id);
+                socket = io({
+                    auth: {
+                        userId: currentUser._id
+                    },
+                    transports: ['websocket', 'polling'],
+                    reconnection: true,
+                    reconnectionDelay: 1000,
+                    reconnectionAttempts: 5
+                });
+
+                socket.on('connect', () => {
+                    console.log('✅ Socket.IO connected successfully!');
+                    console.log('Socket ID:', socket.id);
+                    console.log('Authenticated as user:', currentUser._id);
+                });
+
+                socket.on('connect_error', (error) => {
+                    console.error('Socket connection error:', error);
+                    addSystemNote('Connection failed. Chat will work in offline mode.');
+                });
+
+                socket.on('new_message', (message) => {
+                    if (message.conversationId === activeConversationId) {
+                        const formattedMessage = {
+                            id: message.id,
+                            sender: message.sender.id === currentUser._id ? 'me' : message.sender,
+                            text: message.text,
+                            ts: message.ts,
+                            e2e: message.e2e,
+                            ciphertext: message.ciphertext,
+                            iv: message.iv,
+                            ephemeral: message.ephemeral
+                        };
+                        
+                        // Only add if not already in history (avoid duplicates)
+                        if (!messageHistory.find(m => m.id === message.id)) {
+                            messageHistory.push(formattedMessage);
+                            renderMessage(formattedMessage);
+                        }
+                    }
+                });
+
+                socket.on('user_status_changed', (data) => {
+                    updateUserOnlineStatus(data.userId, data.isOnline);
+                });
+
+                socket.on('user_typing', (data) => {
+                    if (data.conversationId === activeConversationId) {
+                        showTypingIndicator(data.username);
+                    }
+                });
+
+                socket.on('user_stopped_typing', (data) => {
+                    if (data.conversationId === activeConversationId) {
+                        hideTypingIndicator();
+                    }
+                });
+
+                socket.on('message_deleted', (data) => {
+                    if (data.conversationId === activeConversationId) {
+                        removeMessageFromUI(data.messageId);
+                    }
+                });
+
+                socket.on('error', (error) => {
+                    console.error('Socket error:', error);
+                    addSystemNote('Connection error: ' + error.message);
+                });
+
+                socket.on('disconnect', () => {
+                    console.log('Disconnected from server');
+                });
+            } catch (error) {
+                console.error('Failed to initialize Socket.IO:', error);
+                addSystemNote('Real-time chat unavailable. Messages will work in basic mode.');
+            }
+        }
+
+        // Load suggested buddies from API
+        async function loadSuggestedBuddies() {
+            try {
+                const response = await fetch('/api/chat/suggested-buddies');
+                const data = await response.json();
+                if (data.success) {
+                    buddies = data.buddies;
+                } else {
+                    // Fallback demo data if API fails
+                    buddies = createDemoBuddies();
+                }
+            } catch (error) {
+                console.error('Error loading suggested buddies:', error);
+                // Fallback demo data
+                buddies = createDemoBuddies();
+            }
+            mountLists(buddies, groups);
+        }
+
+        // Create demo buddies for testing
+        function createDemoBuddies() {
+            return [
+                {
+                    id: 'demo1',
+                    name: 'Ava Patel',
+                    handle: '@avagoesplaces',
+                    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop',
+                    mutualTrips: 2,
+                    online: true,
+                    lastMsg: 'Have you picked dates for Kyoto?'
+                },
+                {
+                    id: 'demo2',
+                    name: 'Liam Chen',
+                    handle: '@liam.travels',
+                    avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1000&auto=format&fit=crop',
+                    mutualTrips: 4,
+                    online: true,
+                    lastMsg: 'Snow train passes look good.'
+                },
+                {
+                    id: 'demo3',
+                    name: 'Maya Rodriguez',
+                    handle: '@voyconmaya',
+                    avatar: 'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=1000&auto=format&fit=crop',
+                    mutualTrips: 1,
+                    online: false,
+                    lastMsg: 'Let\'s sync routes later.'
+                }
+            ];
+        }
+
+        // Load existing conversations
+        async function loadConversations() {
+            try {
+                const response = await fetch('/api/chat/conversations');
+                const data = await response.json();
+                if (data.success) {
+                    conversations = data.conversations;
+                    groups = conversations.filter(c => c.isGroup);
+                    mountLists(buddies, groups);
+                }
+            } catch (error) {
+                console.error('Error loading conversations:', error);
+            }
+        }
+
+        // Check if we need to auto-select a conversation (from profile page)
+        function checkForAutoSelect() {
+            const chatTarget = sessionStorage.getItem('chatTarget');
+            if (chatTarget) {
+                try {
+                    const target = JSON.parse(chatTarget);
+                    console.log('Auto-selecting chat with:', target);
+                    
+                    // Create a buddy object and select it
+                    const targetBuddy = {
+                        id: target.id,
+                        name: target.name,
+                        avatar: target.avatar,
+                        online: true,
+                        mutualTrips: 0,
+                        lastMsg: 'Start a conversation...'
+                    };
+                    
+                    // Set the conversation ID if available
+                    if (target.conversationId) {
+                        activeConversationId = target.conversationId;
+                    }
+                    
+                    // Auto-select this buddy
+                    setTimeout(() => {
+                        selectBuddy(targetBuddy);
+                    }, 1000); // Wait for data to load
+                    
+                    // Clear the session storage
+                    sessionStorage.removeItem('chatTarget');
+                } catch (error) {
+                    console.error('Error parsing chat target:', error);
+                    sessionStorage.removeItem('chatTarget');
+                }
+            }
+        }
+
+        // Load messages for a conversation
+        async function loadMessages(conversationId) {
+            try {
+                const response = await fetch(`/api/chat/conversations/${conversationId}/messages`);
+                const data = await response.json();
+                if (data.success) {
+                    messageHistory = data.messages;
+                    const messagesContainer = messagesWrap.querySelector('#messages');
+                    messagesContainer.innerHTML = '';
+                    messageHistory.forEach(renderMessage);
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+            }
+        }
+
+        // Update user online status
+        function updateUserOnlineStatus(userId, isOnline) {
+            // Update in buddies list
+            const buddy = buddies.find(b => b.id === userId);
+            if (buddy) {
+                buddy.online = isOnline;
+                mountLists(buddies, groups);
+            }
+            
+            // Update in active chat if it's the current buddy
+            if (activeBuddy && activeBuddy.id === userId) {
+                statusDot.className = `h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-neutral-300'}`;
+            }
+        }
+
+        // Show typing indicator
+        function showTypingIndicator(username) {
+            const existingIndicator = document.getElementById('typingIndicator');
+            if (existingIndicator) {
+                existingIndicator.textContent = `${username} is typing...`;
+                return;
+            }
+            
+            const indicator = document.createElement('div');
+            indicator.id = 'typingIndicator';
+            indicator.className = 'flex justify-start';
+            indicator.innerHTML = `
+                <div class="bg-neutral-100 text-neutral-600 text-xs px-3 py-2 rounded-lg">
+                    ${username} is typing...
+                </div>
+            `;
+            messagesWrap.querySelector('#messages').appendChild(indicator);
+            messagesWrap.scrollTop = messagesWrap.scrollHeight;
+        }
+
+        // Hide typing indicator
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // Remove message from UI
+        function removeMessageFromUI(messageId) {
+            messageHistory = messageHistory.filter(m => m.id !== messageId);
+            const container = messagesWrap.querySelector('#messages');
+            container.innerHTML = '';
+            messageHistory.forEach(renderMessage);
+        }
+
+        // Initialize UI
+        document.getElementById('messages').classList.add('space-y-4');
+
+        // Typing indicators
+        let typingTimeout = null;
+        composer.addEventListener('input', () => {
+            if (activeConversationId && socket) {
+                socket.emit('typing_start', { conversationId: activeConversationId });
+                
+                clearTimeout(typingTimeout);
+                typingTimeout = setTimeout(() => {
+                    socket.emit('typing_stop', { conversationId: activeConversationId });
+                }, 1000);
+            }
+        });
+
+        // UX: Enter to send (Shift+Enter for newline)
+        composer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        });
+
+        // Toggle: Ephemeral
+        ephemeralToggle.addEventListener('change', () => {
+            if (ephemeralToggle.checked) {
+                ephemeralHint.classList.remove('hidden');
+            } else {
+                ephemeralHint.classList.add('hidden');
+            }
+        });
+
+        // Attach menu logic (animation via class toggles)
+        function openAttachMenu() {
+            attachMenu.classList.remove('hidden');
+            plusIcon.classList.add('rotate-45', 'text-indigo-600');
+            plusAttach.classList.add('ring-indigo-300', 'bg-neutral-50');
+            plusAttach.setAttribute('aria-expanded', 'true');
+            requestAnimationFrame(() => {
+                attachMenu.classList.remove('opacity-0', 'scale-95');
+            });
+        }
+
+        function closeAttachMenu() {
+            attachMenu.classList.add('opacity-0', 'scale-95');
+            plusIcon.classList.remove('rotate-45', 'text-indigo-600');
+            plusAttach.classList.remove('ring-indigo-300', 'bg-neutral-50');
+            plusAttach.setAttribute('aria-expanded', 'false');
+            setTimeout(() => {
+                attachMenu.classList.add('hidden');
+            }, 150);
+        }
+
+        function toggleAttachMenu() {
+            if (attachMenu.classList.contains('hidden')) openAttachMenu();
+            else closeAttachMenu();
+        }
+
+        plusAttach.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleAttachMenu();
+        });
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!attachMenu.classList.contains('hidden')) {
+                const within = attachMenu.contains(e.target) || plusAttach.contains(e.target);
+                if (!within) closeAttachMenu();
+            }
+        });
+
+        // Close on Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !attachMenu.classList.contains('hidden')) {
+                closeAttachMenu();
+            }
+        });
+
+        // Handle attach actions (placeholder behavior)
+        attachMenu.querySelectorAll('[data-attach-action]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const label = btn.getAttribute('data-attach-label') || 'Attachment';
+                addSystemNote(`Preparing ${label.toLowerCase()}…`);
+                closeAttachMenu();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Profile</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white text-neutral-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji">
+  <main class="mx-auto max-w-3xl px-6 py-8">
+    <h1 class="text-2xl md:text-3xl tracking-tight font-semibold">Edit Profile</h1>
+
+    <form action="/auth/profile?_method=PUT" method="POST" enctype="multipart/form-data" class="mt-6 space-y-6">
+      <section class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-semibold">Basic Info</h2>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-neutral-700">Username</label>
+            <input name="username" value="<%= user && user.username ? user.username : '' %>" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-sm text-neutral-700">Email</label>
+            <input name="email" type="email" value="<%= user && user.email ? user.email : '' %>" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-sm text-neutral-700">Age</label>
+            <input name="age" type="number" min="0" value="<%= user && user.age ? user.age : '' %>" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-sm text-neutral-700">Gender</label>
+            <select name="gender" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Male" <%= user && user.gender === 'Male' ? 'selected' : '' %>>Male</option>
+              <option value="Female" <%= user && user.gender === 'Female' ? 'selected' : '' %>>Female</option>
+              <option value="Other" <%= user && user.gender === 'Other' ? 'selected' : '' %>>Other</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm text-neutral-700">Location</label>
+            <input name="location" value="<%= user && user.location ? user.location : '' %>" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-semibold">Profile Picture</h2>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          <div>
+            <img src="<%= (user && user.profilePic) ? user.profilePic : 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=320&auto=format&fit=crop' %>" class="h-24 w-24 rounded-lg object-cover border border-neutral-200" />
+          </div>
+          <div>
+            <label class="text-sm text-neutral-700">Upload new picture</label>
+            <input name="profilePic" type="file" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-semibold">About</h2>
+        <textarea name="bio" rows="4" class="mt-3 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm"><%= user && user.bio ? user.bio : '' %></textarea>
+      </section>
+
+      <section class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-semibold">🧬 Travel DNA (Your Permanent Profile)</h2>
+        <p class="text-xs text-neutral-600 mt-1 mb-4">These define who you are as a traveler. Used for long-term compatibility matching.</p>
+        
+        <div class="mt-4 space-y-4">
+          <!-- My Motives (1-2 selections) -->
+          <div>
+            <label class="text-sm text-neutral-700 font-medium">My Motives (Select 1-2)</label>
+            <p class="text-xs text-neutral-500 mb-2">What drives your travel?</p>
+            <div class="grid grid-cols-2 gap-2">
+              <% const motives = ['Adventurer', 'Foodie', 'Cultural Explorer', 'Beach Bum', 'Nature Lover', 'Party Animal', 'Photographer', 'Spiritual Seeker', 'History Buff', 'Thrill Seeker']; %>
+              <% const userMotives = (user && user.travelDNA && user.travelDNA.motives) ? user.travelDNA.motives : []; %>
+              <% motives.forEach(motive => { %>
+                <label class="flex items-center space-x-2 text-sm">
+                  <input type="checkbox" name="travelDNA[motives]" value="<%= motive %>" 
+                    <%= userMotives.includes(motive) ? 'checked' : '' %>
+                    class="rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500">
+                  <span><%= motive %></span>
+                </label>
+              <% }); %>
+            </div>
+          </div>
+
+          <!-- My Pace -->
+          <div>
+            <label class="text-sm text-neutral-700 font-medium">My Pace</label>
+            <p class="text-xs text-neutral-500 mb-2">How do you like to plan your trips?</p>
+            <select name="travelDNA[pace]" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Itinerary Packer" <%= user && user.travelDNA && user.travelDNA.pace === 'Itinerary Packer' ? 'selected' : '' %>>Itinerary Packer (Plan everything)</option>
+              <option value="Spontaneous Wanderer" <%= user && user.travelDNA && user.travelDNA.pace === 'Spontaneous Wanderer' ? 'selected' : '' %>>Spontaneous Wanderer (Wing it)</option>
+              <option value="Slowmad" <%= user && user.travelDNA && user.travelDNA.pace === 'Slowmad' ? 'selected' : '' %>>Slowmad (Slow travel, stay longer)</option>
+            </select>
+          </div>
+
+          <!-- My Logistics -->
+          <div>
+            <label class="text-sm text-neutral-700 font-medium">My Logistics</label>
+            <p class="text-xs text-neutral-500 mb-2">How do you prefer to travel?</p>
+            <select name="travelDNA[logistics]" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Backpacker (Hostels)" <%= user && user.travelDNA && user.travelDNA.logistics === 'Backpacker (Hostels)' ? 'selected' : '' %>>Backpacker (Hostels)</option>
+              <option value="Comfort Cruiser (Hotels/Airbnb)" <%= user && user.travelDNA && user.travelDNA.logistics === 'Comfort Cruiser (Hotels/Airbnb)' ? 'selected' : '' %>>Comfort Cruiser (Hotels/Airbnb)</option>
+              <option value="Luxury Traveler" <%= user && user.travelDNA && user.travelDNA.logistics === 'Luxury Traveler' ? 'selected' : '' %>>Luxury Traveler</option>
+              <option value="Mixed (Depends on Trip)" <%= user && user.travelDNA && user.travelDNA.logistics === 'Mixed (Depends on Trip)' ? 'selected' : '' %>>Mixed (Depends on Trip)</option>
+            </select>
+          </div>
+
+          <!-- My Solo Style -->
+          <div>
+            <label class="text-sm text-neutral-700 font-medium">My Solo Style</label>
+            <p class="text-xs text-neutral-500 mb-2">How do you approach solo travel?</p>
+            <select name="travelDNA[soloStyle]" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Independent Introvert" <%= user && user.travelDNA && user.travelDNA.soloStyle === 'Independent Introvert' ? 'selected' : '' %>>Independent Introvert (Travel alone to be alone)</option>
+              <option value="Extroverted Connector" <%= user && user.travelDNA && user.travelDNA.soloStyle === 'Extroverted Connector' ? 'selected' : '' %>>Extroverted Connector (Meet everyone)</option>
+              <option value="Purpose-Driven Loner" <%= user && user.travelDNA && user.travelDNA.soloStyle === 'Purpose-Driven Loner' ? 'selected' : '' %>>Purpose-Driven Loner (Here for a purpose)</option>
+              <option value="Hesitant First-Timer" <%= user && user.travelDNA && user.travelDNA.soloStyle === 'Hesitant First-Timer' ? 'selected' : '' %>>Hesitant First-Timer (Value safety/guidance)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-semibold">Travel Preferences</h2>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-neutral-700">Budget Preference</label>
+            <select name="travelPreferences[budgetPreference]" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Low" <%= user && user.travelPreferences && user.travelPreferences.budgetPreference === 'Low' ? 'selected' : '' %>>Low</option>
+              <option value="Medium" <%= user && user.travelPreferences && user.travelPreferences.budgetPreference === 'Medium' ? 'selected' : '' %>>Medium</option>
+              <option value="High" <%= user && user.travelPreferences && user.travelPreferences.budgetPreference === 'High' ? 'selected' : '' %>>High</option>
+              <option value="Luxury" <%= user && user.travelPreferences && user.travelPreferences.budgetPreference === 'Luxury' ? 'selected' : '' %>>Luxury</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-neutral-700">Planning Style</label>
+            <select name="travelPreferences[tripPlanningStyle]" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Spontaneous" <%= user && user.travelPreferences && user.travelPreferences.tripPlanningStyle === 'Spontaneous' ? 'selected' : '' %>>Spontaneous</option>
+              <option value="Flexible" <%= user && user.travelPreferences && user.travelPreferences.tripPlanningStyle === 'Flexible' ? 'selected' : '' %>>Flexible</option>
+              <option value="Planned" <%= user && user.travelPreferences && user.travelPreferences.tripPlanningStyle === 'Planned' ? 'selected' : '' %>>Planned</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-neutral-700">Travel Type</label>
+            <select name="travelPreferences[travelType]" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm">
+              <option value="">Select</option>
+              <option value="Adventure" <%= user && user.travelPreferences && user.travelPreferences.travelType === 'Adventure' ? 'selected' : '' %>>Adventure</option>
+              <option value="Leisure" <%= user && user.travelPreferences && user.travelPreferences.travelType === 'Leisure' ? 'selected' : '' %>>Leisure</option>
+              <option value="Business" <%= user && user.travelPreferences && user.travelPreferences.travelType === 'Business' ? 'selected' : '' %>>Business</option>
+              <option value="Cultural" <%= user && user.travelPreferences && user.travelPreferences.travelType === 'Cultural' ? 'selected' : '' %>>Cultural</option>
+              <option value="Solo" <%= user && user.travelPreferences && user.travelPreferences.travelType === 'Solo' ? 'selected' : '' %>>Solo</option>
+              <option value="Group" <%= user && user.travelPreferences && user.travelPreferences.travelType === 'Group' ? 'selected' : '' %>>Group</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm text-neutral-700">Preferred Destinations (comma separated)</label>
+            <input name="travelPreferences[preferredDestinations]" value="<%= (user && user.travelPreferences && Array.isArray(user.travelPreferences.preferredDestinations)) ? user.travelPreferences.preferredDestinations.join(', ') : '' %>" class="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <div class="flex items-center gap-3">
+        <a href="/auth/profile" class="inline-flex items-center justify-center rounded-md border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-900 hover:bg-neutral-50">Cancel</a>
+        <button type="submit" class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-500">Save changes</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body></html>
+
+

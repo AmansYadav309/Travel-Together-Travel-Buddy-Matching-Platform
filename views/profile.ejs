@@ -1,0 +1,528 @@
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Profile</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white text-neutral-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji">
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(60rem_60rem_at_50%_-10rem,rgba(99,102,241,0.10),rgba(99,102,241,0)_60%)]"></div>
+  </div>
+
+  <!-- <header class="w-full border-b border-neutral-200 backdrop-blur supports-[backdrop-filter]:bg-white/70 sticky top-0 z-20">
+    <div class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center">
+          <i data-lucide="compass" class="h-4 w-4 text-indigo-600"></i>
+        </div>
+        <h1 class="text-[22px] tracking-tight font-semibold text-neutral-900">Traveler Profile</h1>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 text-xs text-neutral-500">
+        <i data-lucide="shield-check" class="h-4 w-4 text-emerald-600"></i>
+        <span class="hidden sm:inline">Profiles are verified for safety</span>
+      </div>
+    </div>
+  </header> -->
+
+  <main class="mx-auto max-w-6xl px-6 py-8 mt-20">
+    <!-- Two-column layout (aligned) -->
+    <div class="relative lg:grid lg:grid-cols-[340px,1fr] lg:gap-8">
+      <!-- Sidebar (no sticky/overflow to avoid awkward scrolling) -->
+      <aside>
+        <div class="lg:w-[340px]">
+          <section class="rounded-xl border border-neutral-200 bg-white shadow-sm p-6">
+            <!-- Profile Picture -->
+            <div class="flex items-start gap-4">
+              <div class="relative">
+                <img src="<%= (user && user.profilePic) ? user.profilePic : 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=320&auto=format&fit=crop' %>" alt="Profile photo" class="h-28 w-28 rounded-2xl object-cover border border-neutral-200 shadow-sm">
+                <span class="absolute -bottom-2 -right-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 text-[11px] font-medium <%= user && user.verified ? '' : 'hidden' %>">
+                  <i data-lucide="badge-check" class="h-3.5 w-3.5"></i>
+                  Verified
+                </span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <!-- Essential Info -->
+                <h2 class="text-[20px] md:text-[22px] tracking-tight font-semibold text-neutral-900 truncate"><%= (user && user.username) || 'Traveler' %> <span class="text-neutral-500 font-normal">· <%= (user && user.age) || '—' %></span></h2>
+                <div class="mt-1 flex items-center gap-1.5 text-sm text-neutral-600">
+                  <i data-lucide="map-pin" class="h-4 w-4 text-neutral-700"></i>
+                  <span><%= (user && user.location) || '—' %></span>
+                </div>
+                <!-- AI Travel Style -->
+                <div class="mt-3 inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[12px] text-indigo-700">
+                  <i data-lucide="route" class="h-4 w-4 text-indigo-600"></i>
+                  <span class="font-medium">AI Travel Style: <%= (user && user.travelStyle) || '—' %></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-5 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent"></div>
+
+            <!-- Trust Indicators -->
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-sm text-neutral-800">
+                  <i data-lucide="shield-check" class="h-4 w-4 text-emerald-600"></i>
+                  <span class="font-medium">Trust Score</span>
+                </div>
+                <div class="text-sm font-medium">
+                  <span class="<%= (user && user.trustScore >= 80) ? 'text-green-700' : (user && user.trustScore >= 60) ? 'text-blue-700' : (user && user.trustScore >= 40) ? 'text-yellow-700' : 'text-red-700' %>">
+                    <%= ((user && typeof user.trustScore === 'number') ? Math.max(0, Math.min(100, user.trustScore)) : 0) + '%' %>
+                  </span>
+                </div>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-neutral-100 border border-neutral-200 overflow-hidden">
+                <div id="trust-score-bar" class="h-full transition-all duration-1000 <%= (user && user.trustScore >= 80) ? 'bg-gradient-to-r from-green-500 to-green-400' : (user && user.trustScore >= 60) ? 'bg-gradient-to-r from-blue-500 to-blue-400' : (user && user.trustScore >= 40) ? 'bg-gradient-to-r from-yellow-500 to-yellow-400' : 'bg-gradient-to-r from-red-500 to-red-400' %>" style="width: 0%" data-score="<%= (user && typeof user.trustScore === 'number') ? Math.max(0, Math.min(100, user.trustScore)) : 0 %>"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <p class="text-xs text-neutral-500">Based on profile completion and verification</p>
+                <span class="text-xs font-medium <%= (user && user.trustScore >= 80) ? 'text-green-600' : (user && user.trustScore >= 60) ? 'text-blue-600' : (user && user.trustScore >= 40) ? 'text-yellow-600' : 'text-red-600' %>">
+                  <%= (user && user.trustScore >= 80) ? 'Highly Trusted' : (user && user.trustScore >= 60) ? 'Trusted' : (user && user.trustScore >= 40) ? 'Moderate' : 'New User' %>
+                </span>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-5 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent"></div>
+
+            <!-- Actions -->
+            <div class="space-y-2 <%= (typeof isSelf !== 'undefined' && isSelf) ? 'hidden' : '' %>" id="actions-others">
+              <a href="#" id="sendMessageBtn" data-user-id="<%= user._id %>" data-user-name="<%= user.username %>" data-user-avatar="<%= user.profilePic || '' %>" class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-100 px-4 py-2.5 text-sm font-medium text-indigo-700 shadow-sm transition-all">
+                <i data-lucide="message-circle" class="h-4 w-4 text-indigo-600"></i>
+                Send Message
+              </a>
+              <a href="#" class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50 active:bg-neutral-100 px-4 py-2.5 text-sm font-medium text-neutral-900">
+                <i data-lucide="plane" class="h-4 w-4 text-neutral-700"></i>
+                Invite to Trip
+              </a>
+            </div>
+            <div class="space-y-2 <%= (typeof isSelf !== 'undefined' && isSelf) ? '' : 'hidden' %>" id="actions-self">
+              <a href="/home" class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-100 px-4 py-2.5 text-sm font-medium text-indigo-700 shadow-sm">
+                <i data-lucide="users" class="h-4 w-4 text-indigo-600"></i>
+                Find new buddies
+              </a>
+              <a href="/trips/create" class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50 active:bg-neutral-100 px-4 py-2.5 text-sm font-medium text-neutral-900">
+                <i data-lucide="plane" class="h-4 w-4 text-neutral-700"></i>
+                Create a Trip
+              </a>
+              <a href="/auth/profile/edit" class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-100 px-4 py-2.5 text-sm font-medium text-indigo-700 shadow-sm">
+                <i data-lucide="pencil" class="h-4 w-4 text-indigo-600"></i>
+                Edit Profile
+              </a>
+            </div>
+
+            <!-- Subtle meta -->
+            <div class="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-3">
+              <div class="flex items-center gap-2 text-xs text-neutral-600">
+                <i data-lucide="clock" class="h-4 w-4 text-neutral-700"></i>
+                <span>Member since <%= (user && user.createdAt) ? new Date(user.createdAt).getFullYear() : '—' %> · Last active recently</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="mt-6 lg:mt-0">
+        <!-- About & Travel Preferences -->
+        <section class="rounded-xl border border-neutral-200 bg-white p-6 md:p-8 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl md:text-3xl tracking-tight font-semibold text-neutral-900">About</h3>
+            <a href="/auth/profile/edit" class="inline-flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-900 shadow-sm hover:bg-neutral-50 <%= (typeof isSelf !== 'undefined' && isSelf) ? '' : 'hidden' %>">
+              <i data-lucide="pencil" class="h-3.5 w-3.5 text-neutral-800"></i>
+              Edit Profile
+            </a>
+          </div>
+          <p class="mt-3 text-sm md:text-[15px] leading-6 text-neutral-700">
+            <%= (user && user.bio) || 'This traveler hasn\'t written a bio yet.' %>
+          </p>
+
+          <!-- Divider -->
+          <div class="my-6 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent"></div>
+
+          <h4 class="text-lg md:text-xl tracking-tight font-semibold text-neutral-900">🧬 Travel DNA <span class="text-sm font-normal text-neutral-500">(Permanent Profile)</span></h4>
+          <p class="text-xs text-neutral-600 mt-1 mb-4">The core traits that define this traveler's style</p>
+          
+          <% if (user && user.travelDNA && (user.travelDNA.motives || user.travelDNA.pace || user.travelDNA.logistics || user.travelDNA.soloStyle)) { %>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <!-- Motives -->
+              <% if (user.travelDNA.motives && user.travelDNA.motives.length > 0) { %>
+              <div class="rounded-lg border border-purple-200 bg-purple-50 p-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="heart" class="h-4 w-4 text-purple-600"></i>
+                  <span class="text-[15px] font-medium text-purple-900">My Motives</span>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <% user.travelDNA.motives.forEach(motive => { %>
+                    <span class="px-3 py-1.5 rounded-md border border-purple-300 bg-purple-100 text-sm text-purple-800 font-medium"><%= motive %></span>
+                  <% }) %>
+                </div>
+              </div>
+              <% } %>
+              
+              <!-- Pace -->
+              <% if (user.travelDNA.pace) { %>
+              <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="gauge" class="h-4 w-4 text-blue-600"></i>
+                  <span class="text-[15px] font-medium text-blue-900">My Pace</span>
+                </div>
+                <div class="mt-3">
+                  <span class="px-3 py-1.5 rounded-md border border-blue-300 bg-blue-100 text-sm text-blue-800 font-medium"><%= user.travelDNA.pace %></span>
+                </div>
+              </div>
+              <% } %>
+              
+              <!-- Logistics -->
+              <% if (user.travelDNA.logistics) { %>
+              <div class="rounded-lg border border-green-200 bg-green-50 p-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="hotel" class="h-4 w-4 text-green-600"></i>
+                  <span class="text-[15px] font-medium text-green-900">My Logistics</span>
+                </div>
+                <div class="mt-3">
+                  <span class="px-3 py-1.5 rounded-md border border-green-300 bg-green-100 text-sm text-green-800 font-medium"><%= user.travelDNA.logistics %></span>
+                </div>
+              </div>
+              <% } %>
+              
+              <!-- Solo Style -->
+              <% if (user.travelDNA.soloStyle) { %>
+              <div class="rounded-lg border border-amber-200 bg-amber-50 p-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="user" class="h-4 w-4 text-amber-600"></i>
+                  <span class="text-[15px] font-medium text-amber-900">My Solo Style</span>
+                </div>
+                <div class="mt-3">
+                  <span class="px-3 py-1.5 rounded-md border border-amber-300 bg-amber-100 text-sm text-amber-800 font-medium"><%= user.travelDNA.soloStyle %></span>
+                </div>
+              </div>
+              <% } %>
+            </div>
+          <% } else { %>
+            <div class="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-center">
+              <i data-lucide="alert-circle" class="h-8 w-8 text-neutral-400 mx-auto"></i>
+              <p class="mt-2 text-sm text-neutral-600">Travel DNA not yet configured</p>
+              <% if (typeof isSelf !== 'undefined' && isSelf) { %>
+                <a href="/auth/profile/edit" class="mt-3 inline-flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-700">
+                  <span>Complete your Travel DNA</span>
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </a>
+              <% } %>
+            </div>
+          <% } %>
+
+          <!-- Divider -->
+          <div class="my-6 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent"></div>
+
+          
+            <!-- Interests -->
+            <div class="rounded-lg border border-neutral-200 bg-white p-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="h-4 w-4 text-indigo-600"></i>
+                <span class="text-[15px] font-medium text-neutral-900">Interests</span>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <% if (user && user.travelPreferences && Array.isArray(user.travelPreferences.preferredDestinations) && user.travelPreferences.preferredDestinations.length) { %>
+                  <% user.travelPreferences.preferredDestinations.forEach(function(dest) { %>
+                    <button class="px-2.5 py-1.5 rounded-md border border-neutral-200 bg-neutral-50 text-sm text-neutral-700 hover:bg-neutral-100"><%= dest %></button>
+                  <% }) %>
+                <% } else { %>
+                  <button class="px-2.5 py-1.5 rounded-md border border-neutral-200 bg-neutral-50 text-sm text-neutral-700 hover:bg-neutral-100">Add your interests</button>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Trips Section (Only for self) -->
+        <% if (typeof isSelf !== 'undefined' && isSelf && typeof userTrips !== 'undefined') { %>
+        <section class="mt-6 rounded-xl border border-neutral-200 bg-white p-6 md:p-8 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-2xl md:text-3xl tracking-tight font-semibold text-neutral-900">My Trips</h3>
+            <a href="/trips/create" class="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 text-sm font-medium text-indigo-700">
+              <i data-lucide="plus" class="h-4 w-4"></i>
+              Create New Trip
+            </a>
+          </div>
+
+          <% if (userTrips && userTrips.length > 0) { %>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <% userTrips.forEach(trip => { %>
+                <article class="rounded-lg border border-neutral-200 bg-gradient-to-br from-indigo-50 to-purple-50 p-5 shadow-sm hover:shadow-md transition-all">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg text-neutral-900 mb-1"><%= trip.tripName %></h4>
+                      <div class="flex items-center gap-2 text-sm text-neutral-600">
+                        <i data-lucide="map-pin" class="h-4 w-4"></i>
+                        <span><%= trip.destination %></span>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 bg-indigo-100 text-indigo-700 text-xs font-medium rounded-full">
+                      <%= trip.status.charAt(0).toUpperCase() + trip.status.slice(1) %>
+                    </span>
+                  </div>
+                  
+                  <div class="flex items-center gap-4 text-xs text-neutral-600 mb-4">
+                    <div class="flex items-center gap-1">
+                      <i data-lucide="calendar" class="h-3.5 w-3.5"></i>
+                      <span><%= new Date(trip.startDate).toLocaleDateString() %></span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <i data-lucide="<%= trip.tripVisibility === 'Public' ? 'globe' : 'lock' %>" class="h-3.5 w-3.5"></i>
+                      <span><%= trip.tripVisibility %></span>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-neutral-700 line-clamp-2 mb-4"><%= trip.tripDescription %></p>
+
+                  <div class="flex gap-2">
+                    <a href="/trips/<%= trip._id %>" class="flex-1 px-3 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-all text-center">
+                      View Trip
+                    </a>
+                    <a href="/trips/<%= trip._id %>/matches" class="flex-1 px-3 py-2 bg-white border border-neutral-200 text-neutral-700 text-sm font-medium rounded-lg hover:bg-neutral-50 transition-all text-center">
+                      Find Buddies
+                    </a>
+                  </div>
+                </article>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <div class="mt-5 text-center py-12 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-lg border border-indigo-100">
+              <div class="text-5xl mb-4">🗺️</div>
+              <h4 class="text-lg font-semibold text-neutral-900 mb-2">No trips yet!</h4>
+              <p class="text-neutral-600 mb-6 max-w-md mx-auto">Create your first trip and start finding travel buddies who match your style.</p>
+              <a href="/trips/create" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-all shadow-lg">
+                <i data-lucide="plus" class="h-5 w-5"></i>
+                Create Your First Trip
+              </a>
+            </div>
+          <% } %>
+        </section>
+        <% } %>
+
+        <!-- Recent Activity -->
+        <section class="mt-6 rounded-xl border border-neutral-200 bg-white p-6 md:p-8 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-2xl md:text-3xl tracking-tight font-semibold text-neutral-900">Recent Activity</h3>
+            <a href="#" class="text-sm text-indigo-700 hover:text-indigo-600 inline-flex items-center gap-1">
+              View all
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Post 1 -->
+            <article class="rounded-lg border border-neutral-200 bg-white overflow-hidden shadow-sm">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Recent trip photo" class="h-28 w-full object-cover">
+              <div class="p-3">
+                <div class="flex items-center gap-2 text-[12px] text-neutral-600">
+                  <i data-lucide="map" class="h-3.5 w-3.5 text-neutral-700"></i>
+                  <span>Yosemite Weekend</span>
+                </div>
+                <p class="mt-1 text-sm text-neutral-700 line-clamp-2">Packed the tent and chased sunrise at Glacier Point. Best coffee at the valley store!</p>
+              </div>
+            </article>
+            <!-- Post 2 -->
+            <article class="rounded-lg border border-neutral-200 bg-white overflow-hidden shadow-sm">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Recent trip photo" class="h-28 w-full object-cover">
+              <div class="p-3">
+                <div class="flex items-center gap-2 text-[12px] text-neutral-600">
+                  <i data-lucide="camera" class="h-3.5 w-3.5 text-neutral-700"></i>
+                  <span>Golden Hour Walk</span>
+                </div>
+                <p class="mt-1 text-sm text-neutral-700 line-clamp-2">Tested a new 35mm lens around Lands End. Fog rolled in just right.</p>
+              </div>
+            </article>
+            <!-- Post 3 -->
+            <article class="rounded-lg border border-neutral-200 bg-white overflow-hidden shadow-sm">
+              <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Recent trip photo" class="h-28 w-full object-cover">
+              <div class="p-3">
+                <div class="flex items-center gap-2 text-[12px] text-neutral-600">
+                  <i data-lucide="utensils" class="h-3.5 w-3.5 text-neutral-700"></i>
+                  <span>Street Food Hunt</span>
+                </div>
+                <p class="mt-1 text-sm text-neutral-700 line-clamp-2">Mission tacos vs. Richmond noodles — calling it a tie.</p>
+              </div>
+            </article>
+            <!-- Post 4 -->
+            <article class="rounded-lg border border-neutral-200 bg-white overflow-hidden shadow-sm">
+              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Recent trip photo" class="h-28 w-full object-cover">
+              <div class="p-3">
+                <div class="flex items-center gap-2 text-[12px] text-neutral-600">
+                  <i data-lucide="tent" class="h-3.5 w-3.5 text-neutral-700"></i>
+                  <span>Overnight on the Coast</span>
+                </div>
+                <p class="mt-1 text-sm text-neutral-700 line-clamp-2">Camped above the bluffs. Stars felt close enough to grab.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="mt-6 rounded-xl border border-neutral-200 bg-white p-6 md:p-8 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-2xl md:text-3xl tracking-tight font-semibold text-neutral-900">Reviews from Past Travelers</h3>
+            <a href="#" class="text-sm text-indigo-700 hover:text-indigo-600 inline-flex items-center gap-1">
+              See all
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+
+          <div class="mt-5 space-y-4">
+            <!-- Review 1 -->
+            <article class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+              <div class="flex items-start gap-3">
+                <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&amp;w=120&amp;auto=format&amp;fit=crop" alt="Reviewer photo" class="h-9 w-9 rounded-full object-cover border border-neutral-200">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-medium text-neutral-900">Marcus Lee</div>
+                    <div class="flex items-center gap-0.5">
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500/40"></i>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-neutral-700">Ava is organized but keeps trips fun and flexible. Great communicator and super reliable.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Review 2 -->
+            <article class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+              <div class="flex items-start gap-3">
+                <img src="https://images.unsplash.com/photo-1544005316-04ce1f0dfcbe?q=80&amp;w=120&amp;auto=format&amp;fit=crop" alt="Reviewer photo" class="h-9 w-9 rounded-full object-cover border border-neutral-200">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-medium text-neutral-900">Sofia Nguyen</div>
+                    <div class="flex items-center gap-0.5">
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-neutral-700">Loved the foodie tour plan — we hit so many great spots and never felt rushed.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Review 3 -->
+            <article class="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+              <div class="flex items-start gap-3">
+                <img src="https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?q=80&amp;w=120&amp;auto=format&amp;fit=crop" alt="Reviewer photo" class="h-9 w-9 rounded-full object-cover border border-neutral-200">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-medium text-neutral-900">Diego Ramos</div>
+                    <div class="flex items-center gap-0.5">
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500/40"></i>
+                      <i data-lucide="star" class="h-4 w-4 text-yellow-500/40"></i>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-neutral-700">Chill vibe and great stories. Would definitely travel together again.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Initialize icons at 1.5 stroke width
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+      }
+      // Self/other view handled on server via isSelf
+      // Set trust score bar width from data attribute to avoid inline EJS CSS issues
+      const trustBar = document.getElementById('trust-score-bar');
+      if (trustBar) {
+        const score = Number(trustBar.getAttribute('data-score')) || 0;
+        trustBar.style.width = `${Math.max(0, Math.min(100, score))}%`;
+      }
+      
+      // Handle send message button click
+      const sendMessageBtn = document.getElementById('sendMessageBtn');
+      if (sendMessageBtn) {
+        sendMessageBtn.addEventListener('click', async function(e) {
+          e.preventDefault();
+          
+          const userId = this.getAttribute('data-user-id');
+          const userName = this.getAttribute('data-user-name');
+          const userAvatar = this.getAttribute('data-user-avatar');
+          
+          // Show loading state
+          const originalText = this.innerHTML;
+          this.innerHTML = `
+            <div class="animate-spin rounded-full h-4 w-4 border-2 border-indigo-600 border-t-transparent"></div>
+            Starting conversation...
+          `;
+          this.style.pointerEvents = 'none';
+          
+          try {
+            // Create or get conversation with this user
+            const response = await fetch('/api/chat/conversations', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                participantId: userId,
+                isGroup: false
+              })
+            });
+            
+            if (response.ok) {
+              const data = await response.json();
+              if (data.success) {
+                // Store user info in sessionStorage for the chat page
+                sessionStorage.setItem('chatTarget', JSON.stringify({
+                  id: userId,
+                  name: userName,
+                  avatar: userAvatar,
+                  conversationId: data.conversation._id
+                }));
+                
+                // Redirect to chat page
+                window.location.href = '/chats';
+              } else {
+                throw new Error(data.message || 'Failed to create conversation');
+              }
+            } else {
+              throw new Error('Failed to create conversation');
+            }
+          } catch (error) {
+            console.error('Error creating conversation:', error);
+            alert('Failed to start conversation. Please try again.');
+            
+            // Restore button state
+            this.innerHTML = originalText;
+            this.style.pointerEvents = 'auto';
+          }
+        });
+      }
+    });
+
+    // Animate trust score bar on page load
+    window.addEventListener('load', function() {
+      const trustScoreBar = document.getElementById('trust-score-bar');
+      if (trustScoreBar) {
+        const score = trustScoreBar.getAttribute('data-score');
+        setTimeout(function() {
+          trustScoreBar.style.width = score + '%';
+        }, 500);
+      }
+    });
+  </script>
+
+</body></html>

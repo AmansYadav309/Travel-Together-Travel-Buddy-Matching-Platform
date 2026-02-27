@@ -1,0 +1,601 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-content"> 
+    <!-- Logo -->
+    <div class="navbar-logo">
+      <a href="/" class="logo-link">
+        <img src="/images/logo.png" alt="Travel Buddy Logo" class="navbar-logo-image">
+        <span class="navbar-logo-text">TravelBuddy</span>
+      </a>
+    </div>
+
+    <!-- Nav Links -->
+    <ul class="navbar-links">
+      <% if (isAuthenticated) { %>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/verify">Verifications</a></li>
+        <li><a href="/chats">Messages</a></li>
+        <li><a href="/buddy-finder" id="buddyFinderLink">Buddy Finder</a></li>
+        <li><a href="/feeds">Feeds</a></li>
+      <% } else { %>
+        <li><a href="/">Home</a></li>
+        <li><a href="/feeds">Feeds</a></li>
+      <% } %>
+    </ul>
+
+    <!-- Buttons -->
+    <div class="navbar-buttons">
+      <% if (isAuthenticated) { %>
+        <div class="user-menu">
+          <!-- Profile Picture with Dropdown -->
+          <div class="profile-dropdown">
+            <button class="profile-button" id="profileDropdown">
+              <img src="<%= currentUser.profilePic || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop' %>" 
+                   alt="<%= currentUser.username %>" 
+                   class="profile-avatar">
+              <span class="profile-name"><%= currentUser.username %></span>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6,9 12,15 18,9"></polyline>
+              </svg>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div class="dropdown-menu" id="dropdownMenu">
+              <div class="dropdown-header">
+                <img src="<%= currentUser.profilePic || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop' %>" 
+                     alt="<%= currentUser.username %>" 
+                     class="dropdown-avatar">
+                <div class="dropdown-user-info">
+                  <div class="dropdown-username"><%= currentUser.username %></div>
+                  <div class="dropdown-email"><%= currentUser.email %></div>
+                </div>
+              </div>
+              
+              <div class="dropdown-divider"></div>
+              
+              <a href="/auth/profile" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                View Profile
+              </a>
+              
+              <a href="/auth/profile/edit" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="m18.5 2.5 a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Edit Profile
+              </a>
+              
+              <a href="/auth/change-password" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <circle cx="12" cy="16" r="1"></circle>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Change Password
+              </a>
+              
+              <div class="dropdown-divider"></div>
+              
+              <form action="/auth/logout" method="POST" class="logout-form">
+                <button type="submit" class="dropdown-item logout-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16,17 21,12 16,7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                  Sign Out
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% } else { %>
+        <a href="/auth" class="btn sign-in">Sign In</a>
+        <a href="/auth" class="btn primary">Get Started</a>
+      <% } %>
+    </div>
+    <!-- Mobile Menu Toggle -->
+<div class="mobile-menu-toggle" id="menuToggle">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+  </div>
+</nav>
+
+<!-- Buddy Finder Loading Modal -->
+<div id="buddyFinderLoader" class="loading-modal" style="display: none;">
+  <div class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-animation">
+        <div class="loading-spinner"></div>
+        <div class="loading-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <h3 class="loading-title">Finding Your Perfect Travel Buddies</h3>
+      <div class="loading-steps">
+        <div class="loading-step active" id="step1">
+          <div class="step-icon">🔍</div>
+          <span>Analyzing your travel preferences...</span>
+        </div>
+        <div class="loading-step" id="step2">
+          <div class="step-icon">🧮</div>
+          <span>Calculating compatibility scores...</span>
+        </div>
+        <div class="loading-step" id="step3">
+          <div class="step-icon">🎯</div>
+          <span>Ranking your best matches...</span>
+        </div>
+        <div class="loading-step" id="step4">
+          <div class="step-icon">✨</div>
+          <span>Preparing your buddy recommendations...</span>
+        </div>
+      </div>
+      <div class="loading-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.loading-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.loading-animation {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6366f1;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.loading-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 30px;
+}
+
+.loading-steps {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.loading-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.loading-step.active {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.loading-step.completed {
+  opacity: 0.7;
+  color: #059669;
+}
+
+.step-icon {
+  font-size: 20px;
+  width: 30px;
+  text-align: center;
+}
+
+.loading-progress {
+  margin-top: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Profile Dropdown Styles */
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  color: #374151;
+}
+
+.profile-button:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+}
+
+.profile-name {
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-arrow {
+  transition: transform 0.2s ease;
+  color: #9ca3af;
+}
+
+.profile-button.active .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 280px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.dropdown-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+}
+
+.dropdown-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dropdown-username {
+  font-weight: 600;
+  color: #111827;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-email {
+  color: #6b7280;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 8px 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #374151;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.logout-item {
+  color: #dc2626;
+}
+
+.logout-item:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.logout-form {
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .profile-name {
+    display: none;
+  }
+  
+  .dropdown-menu {
+    width: 260px;
+  }
+}
+</style>
+
+<script>
+  // Get the current URL path (e.g., "/feed")
+  const currentPagePath = window.location.pathname;
+
+  // Find all the links in the navbar
+  const navLinks = document.querySelectorAll('.navbar-links a');
+
+  // Loop through each link
+  navLinks.forEach(link => {
+    // Get the link's own path, e.g., "/feed" or "/"
+    const linkPath = new URL(link.href).pathname;
+
+    // If the link's path matches the current page's path
+    if (linkPath === currentPagePath) {
+      link.classList.add('active');
+    }
+  });
+
+  // Profile Dropdown Functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const profileButton = document.getElementById('profileDropdown');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    
+    if (profileButton && dropdownMenu) {
+      // Toggle dropdown on button click
+      profileButton.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = dropdownMenu.classList.contains('show');
+        
+        if (isOpen) {
+          closeDropdown();
+        } else {
+          openDropdown();
+        }
+      });
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!profileButton.contains(e.target) && !dropdownMenu.contains(e.target)) {
+          closeDropdown();
+        }
+      });
+      
+      // Close dropdown on escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeDropdown();
+        }
+      });
+      
+      function openDropdown() {
+        dropdownMenu.classList.add('show');
+        profileButton.classList.add('active');
+      }
+      
+      function closeDropdown() {
+        dropdownMenu.classList.remove('show');
+        profileButton.classList.remove('active');
+      }
+    }
+  });
+
+  // Buddy Finder Loading Animation
+  document.addEventListener('DOMContentLoaded', function() {
+    const buddyFinderLink = document.getElementById('buddyFinderLink');
+    const loadingModal = document.getElementById('buddyFinderLoader');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    
+    if (buddyFinderLink) {
+      buddyFinderLink.addEventListener('click', function(e) {
+        e.preventDefault(); // Prevent immediate navigation
+        
+        // Show loading modal
+        loadingModal.style.display = 'flex';
+        
+        // Animation sequence
+        let progress = 0;
+        let currentStep = 1;
+        
+        const steps = [
+          { id: 'step1', duration: 1000, text: 'Analyzing your travel preferences...' },
+          { id: 'step2', duration: 1200, text: 'Calculating compatibility scores...' },
+          { id: 'step3', duration: 1000, text: 'Ranking your best matches...' },
+          { id: 'step4', duration: 800, text: 'Preparing your buddy recommendations...' }
+        ];
+        
+        function animateStep(stepIndex) {
+          if (stepIndex >= steps.length) {
+            // Animation complete, redirect to buddy finder
+            setTimeout(() => {
+              window.location.href = '/buddy-finder';
+            }, 500);
+            return;
+          }
+          
+          const step = steps[stepIndex];
+          const stepElement = document.getElementById(step.id);
+          
+          // Mark previous step as completed
+          if (stepIndex > 0) {
+            const prevStep = document.getElementById(steps[stepIndex - 1].id);
+            prevStep.classList.remove('active');
+            prevStep.classList.add('completed');
+          }
+          
+          // Activate current step
+          stepElement.classList.add('active');
+          
+          // Animate progress bar
+          const targetProgress = ((stepIndex + 1) / steps.length) * 100;
+          const progressInterval = setInterval(() => {
+            progress += 2;
+            if (progress >= targetProgress) {
+              progress = targetProgress;
+              clearInterval(progressInterval);
+              
+              // Move to next step after delay
+              setTimeout(() => {
+                animateStep(stepIndex + 1);
+              }, 300);
+            }
+            
+            progressFill.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '%';
+          }, 30);
+        }
+        
+        // Start animation sequence
+        setTimeout(() => {
+          animateStep(0);
+        }, 500);
+      });
+    }
+  });
+</script>
